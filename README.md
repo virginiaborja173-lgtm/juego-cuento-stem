@@ -7,7 +7,7 @@ Un cuento interactivo con 3 juegos STEM que puedes personalizar para tu hija o h
 3. Cuéntale sobre tu peque. Te mostrará el juego y te pedirá todo en un mensaje.
 4. Pega el bloque en el juego y toca **Crear mi cuento**.
 
-**Elige tus 3 mundos:** ballet o laboratorio de robots · dinosaurios en la selva o tortuguitas al mar · Machu Picchu o pastelería de chocolate. También eliges niño o niña, acompañante (hada, hechicero o persona), colores, ropa, héroes y mensajes. No escribas apellidos ni datos sensibles. Tu personalización va dentro del link: compártelo solo con quien quieras.
+**Elige tus 3 mundos:** ballet o laboratorio de robots · dinosaurios en la selva o tortuguitas al mar · Machu Picchu o laboratorio de ciencias. También eliges niño o niña, acompañante (hada, hechicero o persona), ropa, referentes (una mujer o un hombre por mundo) y mensajes. No escribas apellidos ni datos sensibles. Tu personalización va dentro del link: compártelo solo con quien quieras.
 
 ---
 
@@ -18,4 +18,4 @@ An interactive story with 3 STEM games that you can personalize for your child, 
 3. Tell it about your child. It will show you the game and ask for everything in one message.
 4. Paste the block into the game and tap **Create my story**.
 
-**Pick your 3 worlds:** ballet or robot lab · rainforest dinosaurs or sea turtles · Machu Picchu or chocolate bakery. You also choose boy or girl, companion (fairy, wizard or person), colors, clothes, heroes and messages. Do not type last names or sensitive data. Your personalization is inside the link: share it only with people you choose.
+**Pick your 3 worlds:** ballet or robot lab · rainforest dinosaurs or sea turtles · Machu Picchu or science lab. You also choose boy or girl, companion (fairy, wizard or person), clothes, role models (a woman or a man per world) and messages. Do not type last names or sensitive data. Your personalization is inside the link: share it only with people you choose.

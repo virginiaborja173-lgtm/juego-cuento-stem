@@ -66,28 +66,29 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
  },
  "heroes": [
   {
+   "sexo": "nina",
    "nombre": "Ada",
    "nombreCompleto": "Ada Lovelace",
    "piel": "#f0cdb0",
    "pelo": "#2a1a14",
    "ropa": "#7b6ad8",
    "accesorio": "rizos",
-   "historia": "Amaba la música y los números, y escribí las primeras instrucciones para una computadora. Eran patrones, como los pasos de un baile.",
-   "felicitacion": "Los patrones están en todas partes: en la música, en el baile y en las computadoras.",
-   "sexo": "nina"
+   "historia": "Amaba la música y los números, y escribí las primeras instrucciones para una computadora. Los patrones se repiten, y tú puedes descubrirlos.",
+   "felicitacion": "Los patrones están en todas partes: en la música, en el baile y en las computadoras."
   },
   {
+   "sexo": "nina",
    "nombre": "Mary",
    "nombreCompleto": "Mary Anning",
    "piel": "#f1cfb4",
    "pelo": "#5a3a22",
    "ropa": "#4c8c86",
    "accesorio": "sombrero",
-   "historia": "De niña buscaba fósiles en la playa y encontré criaturas del tiempo de los dinosaurios. Una científica explora y mira con atención.",
-   "felicitacion": "Una científica explora, observa y resuelve problemas, igual que tú.",
-   "sexo": "nina"
+   "historia": "De niña buscaba fósiles en la playa y encontré criaturas de hace millones de años. Una científica explora y mira con atención.",
+   "felicitacion": "Una científica explora, observa y resuelve problemas, igual que tú."
   },
   {
+   "sexo": "nina",
    "nombre": "María",
    "nombreCompleto": "María Reiche",
    "piel": "#f0cdb0",
@@ -95,14 +96,14 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
    "ropa": "#c9a25a",
    "accesorio": "lentes",
    "historia": "Viví en el Perú. Los incas construyeron andenes y canales para llevar agua a sus cultivos, y yo estudié los dibujos gigantes de Nazca.",
-   "felicitacion": "Dibujaste un colibrí en el cielo, como las líneas de Nazca.",
-   "sexo": "nina"
+   "felicitacion": "Dibujaste un colibrí en el cielo, como las líneas de Nazca."
   }
  ],
  "narrador": "heroes",
  "mundos": "AAA",
- "paleta": "rosa",
- "guia": "hada"
+ "paleta": "neutra",
+ "guia": "hada",
+ "referentes": ""
 }
 </script>
 <div id="app">
@@ -425,7 +426,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 #ed .row button.sw{width:40px;padding:0}
 #ed .row button[aria-pressed=true]{border-color:#ffd166;box-shadow:0 0 0 3px #ffd166}
 </style>
-<div id="ed" role="dialog" aria-label="Cambiar mi personaje"><div class="in">
+<div id="ed" role="dialog" aria-label="Cambiar mi personaje"><div class="in"><p id="ed-note" style="margin:0;text-align:center;font-size:14px;opacity:.85"></p>
 <h2 id="ed-title"></h2>
 <div id="ed-view"></div>
 <div id="ed-rows"></div>
@@ -473,17 +474,28 @@ function assign(a,b){
 try{var h=location.hash.match(/^#c=(.+)$/);if(h)O=assign(O,JSON.parse(decodeURIComponent(h[1])))}catch(e){}
 var LANG=O.idioma==='en'?'en':'es';
 function T(es,en){var v=typeof ALT==='object'&&ALT[es];if(v){es=v[0];en=v[1]}return LANG==='en'?en:es}
-var EN={"nombre": "Luna", "apodo": "little star", "acompanante": {"nombre": "Aunt Sol"}, "heroes": [{"historia": "I loved music and numbers, and I wrote the very first computer instructions. They were patterns, just like dance steps.", "felicitacion": "Patterns are everywhere: in music, in dance and in computers."}, {"historia": "When I was a girl I looked for fossils on the beach and found creatures from the time of the dinosaurs. A scientist explores and looks carefully.", "felicitacion": "A scientist explores, observes and solves problems, just like you."}, {"historia": "I lived in Peru. The Incas built terraces and channels to bring water to their crops, and I studied the giant drawings of Nazca.", "felicitacion": "You drew a hummingbird in the sky, just like the Nazca lines."}]};
+var EN={"nombre": "Luna", "apodo": "little star", "acompanante": {"nombre": "Aunt Sol"}};
+var REF=[[{"sexo": "nina", "nombre": "Ada", "nombreCompleto": "Ada Lovelace", "piel": "#f0cdb0", "pelo": "#2a1a14", "ropa": "#7b6ad8", "accesorio": "rizos", "es": ["Amaba la música y los números, y escribí las primeras instrucciones para una computadora. Los patrones se repiten, y tú puedes descubrirlos.", "Los patrones están en todas partes: en la música, en el baile y en las computadoras."], "en": ["I loved music and numbers, and I wrote the first computer instructions. Patterns repeat, and you can find them.", "Patterns are everywhere: in music, in dance and in computers."]}, {"sexo": "nino", "nombre": "Alan", "nombreCompleto": "Alan Turing", "piel": "#f0cdb0", "pelo": "#4a2f1e", "ropa": "#5b6b8c", "accesorio": "ninguno", "es": ["Me encantaban los acertijos. Estudié cómo una máquina puede seguir instrucciones paso a paso, y descifré mensajes buscando patrones.", "Buscaste el patrón y lo resolviste, como se descifra un mensaje secreto."], "en": ["I loved puzzles. I studied how a machine can follow instructions step by step, and I cracked codes by looking for patterns.", "You found the pattern and solved it, like cracking a secret code."]}], [{"sexo": "nina", "nombre": "Mary", "nombreCompleto": "Mary Anning", "piel": "#f1cfb4", "pelo": "#5a3a22", "ropa": "#4c8c86", "accesorio": "sombrero", "es": ["De niña buscaba fósiles en la playa y encontré criaturas de hace millones de años. Una científica explora y mira con atención.", "Una científica explora, observa y resuelve problemas, igual que tú."], "en": ["As a girl I looked for fossils on the beach and found creatures from millions of years ago. A scientist explores and looks carefully.", "A scientist explores, observes and solves problems, just like you."]}, {"sexo": "nino", "nombre": "Richard", "nombreCompleto": "Richard Owen", "piel": "#f0cdb0", "pelo": "#6b5a4a", "ropa": "#2f5d50", "accesorio": "ninguno", "es": ["Estudié huesos enormes e inventé la palabra dinosaurio. También estudié fósiles de tortugas muy antiguas.", "Observaste con atención y encontraste el camino, como un gran científico."], "en": ["I studied huge bones and made up the word dinosaur. I also studied very old turtle fossils.", "You looked carefully and found the way, like a great scientist."]}], [{"sexo": "nina", "nombre": "María", "nombreCompleto": "María Reiche", "piel": "#f0cdb0", "pelo": "#b9b5ad", "ropa": "#c9a25a", "accesorio": "lentes", "es": ["Viví en el Perú. Los incas construyeron andenes y canales para llevar agua a sus cultivos, y yo estudié los dibujos gigantes de Nazca.", "Dibujaste un colibrí en el cielo, como las líneas de Nazca."], "en": ["I lived in Peru. The Incas built terraces and channels to water their crops, and I studied the giant drawings of Nazca.", "You drew a hummingbird in the sky, just like the Nazca lines."]}, {"sexo": "nino", "nombre": "Julio", "nombreCompleto": "Julio C. Tello", "piel": "#c68a5c", "pelo": "#1c1412", "ropa": "#a8622a", "accesorio": "ninguno", "es": ["Soy arqueólogo peruano. Estudié cómo vivían los antiguos peruanos y las grandes obras que construyeron.", "Resolviste el camino del agua como un gran ingeniero de los Andes."], "en": ["I am a Peruvian archaeologist. I studied how ancient Peruvians lived and the great works they built.", "You solved the water path like a great Andean engineer."]}], [{"sexo": "nina", "nombre": "Marie", "nombreCompleto": "Marie Curie", "piel": "#f1d3bb", "pelo": "#9a7a52", "ropa": "#3f4a6b", "accesorio": "moño", "es": ["Me encantaba investigar en el laboratorio. Descubrí elementos nuevos y gané dos premios Nobel.", "Probaste, observaste y lo lograste: así trabaja una científica."], "en": ["I loved doing research in the lab. I discovered new elements and won two Nobel Prizes.", "You tried, observed and did it: that is how scientists work."]}, {"sexo": "nino", "nombre": "Alexander", "nombreCompleto": "Alexander Fleming", "piel": "#f0cdb0", "pelo": "#b9b5ad", "ropa": "#e8eef5", "accesorio": "corbatin", "es": ["Un día miré con atención un plato con moho y descubrí la penicilina, una medicina que ha salvado millones de vidas.", "Miraste con atención. Así empiezan los grandes descubrimientos."], "en": ["One day I looked carefully at a moldy dish and discovered penicillin, a medicine that has saved millions of lives.", "You looked carefully. That is how great discoveries begin."]}]];
+(function(){
+  var q=(String(O.referentes||'').toUpperCase().replace(/[^MH]/g,'')),def=(O.peque&&O.peque.sexo==='nino')?'HMH':'MMM',mu=(String(O.mundos||'').toUpperCase().replace(/[^AB]/g,'')+'AAA').slice(0,3);
+  [0,1,mu.charAt(2)==='B'?3:2].forEach(function(r,i){
+    var p=REF[r][(q.charAt(i)||def.charAt(i))==='H'?1:0],t=p[LANG],h={};
+    Object.keys(BASE.heroes[i]).forEach(function(k){h[k]=p[k]});h.historia=t[0];h.felicitacion=t[1];BASE.heroes[i]=h;
+  });
+})();
 var CFG=merge(LANG==='en'?merge(BASE,EN):BASE,O);
 document.documentElement.lang=LANG;
 (function(){var b=CFG.peque.sexo==='nino',mp=O.peque||{},mc=O.acompanante||{};
-  if(b){if(!mp.peinado)CFG.peque.peinado='copete';if(!O.apodo)CFG.apodo=T('campeón','champ');if(!O.paleta)CFG.paleta='azul'}
+  if(b){if(!mp.peinado)CFG.peque.peinado='copete';if(!O.apodo)CFG.apodo=T('campeón','champ');}
   if(CFG.acompanante.sexo==='nino'&&!mc.peinado)CFG.acompanante.peinado='corto';})();
 var N_=CFG.nombre,AP=CFG.apodo,AC=CFG.acompanante.nombre,FAM=CFG.familiar.nombre,HE=CFG.heroes;
 if(CFG.narrador==='acompanante'){
   var TXT=[[T('Vamos a descubrir patrones: cosas que se repiten, como los pasos de un baile.','Let us discover patterns: things that repeat, like dance steps.'),T('¡Encontraste los patrones!','You found the patterns!')],
     [T('Vamos a explorar la selva y a pensar por dónde ir.','Let us explore the rainforest and plan our way.'),T('Exploraste, miraste y resolviste.','You explored, looked and solved it.')],
     [T('Vamos a construir caminos de agua, como los ingenieros incas.','Let us build water paths, like the Inca engineers.'),T('¡Qué gran ingeniería!','Great engineering!')]];
+  var mm=(String(CFG.mundos).toUpperCase()+'AAA');
+  if(mm.charAt(1)==='B')TXT[1][0]=T('Vamos a explorar la playa y a pensar por dónde ir.','Let us explore the beach and plan our way.');
+  if(mm.charAt(2)==='B')TXT[2][0]=T('Vamos a experimentar y a conectar tubos, como en la ciencia.','Let us experiment and connect tubes, like scientists.');
   HE.forEach(function(h,i){
     var mineH=Array.isArray(O.heroes)&&O.heroes[i]||{};
     h.nombre=h.nombreCompleto=AC;
@@ -565,7 +577,8 @@ var BOY=CFG.peque.sexo==='nino';
 function MF(f,m){return BOY?m:f}
 var PALS={azul:{'#ff7eb6':'#4fb6e8','#c2487f':'#2a6fa8','#ff9ec6':'#7cc8f0','#ffd1e6':'#cfeaff','#ffb3cf':'#a9d8f7','#ffb3d6':'#a9d8f7','#ff8fb7':'#5aa9dd','#f7a8c4':'#8fc7ea','#ffc2d8':'#c3e4fa','#ff5fa2':'#3d8fd6','#9b1f4a':'#1f4a8b','#7a1238':'#123567','#a3204d':'#24599f'},
  neutra:{'#ff7eb6':'#e8a04c','#c2487f':'#9c6420','#ff9ec6':'#f0b96b','#ffd1e6':'#fbe6c6','#ffb3cf':'#f5d3a0','#ffb3d6':'#f5d3a0','#ff8fb7':'#d99a4a','#f7a8c4':'#e9c48a','#ffc2d8':'#f6dfba','#ff5fa2':'#d2782f','#9b1f4a':'#2f6b5e','#7a1238':'#1f4a42','#a3204d':'#357a6c'}};
-var PAL=PALS[CFG.paleta]||null;
+CFG.paleta='neutra';
+var PAL=PALS.neutra;
 function pal(s){if(!PAL)return s;return s.replace(/#[0-9a-f]{6}/gi,function(c){return PAL[c.toLowerCase()]||c}).replace(/rgba\((255,126,182|194,72,127),/g,CFG.paleta==='azul'?'rgba(79,182,232,':'rgba(232,160,76,')}
 if(PAL){
   Array.prototype.forEach.call(document.querySelectorAll('style'),function(e){e.textContent=pal(e.textContent)});
@@ -596,21 +609,16 @@ alt(SEA,[['La selva','El mar','The sea'],['Lleva a los bebés T-rex a casa','Lle
  ['¡Polvo mágico! El tronco desapareció.','¡Polvo mágico! La roca desapareció.','Fairy dust! The rock is gone.'],
  ['¡Por fin los bebés están con sus papás! Bien hecho, ','¡Por fin las tortuguitas están con su familia! Bien hecho, ','At last the turtles are with their family! Good job, '],
  ['¡Duraznos para todos!','¡Una fiesta en el mar!','A party in the sea!']]);
-alt(CHOCO,[['Machu Picchu','La pastelería','The bakery'],['Riega los andenes: nivel ','Llena las tortas: nivel ','Fill the cakes: level '],
- ['Misión: gira las piedras para llevar agua a los andenes. Son 3 niveles. Luego vuela y dibuja en el cielo.','Misión: gira los tubos para llevar chocolate a las tortas. Son 3 niveles. Luego decora la gran torta.','Mission: turn the pipes to bring chocolate to the cakes. There are 3 levels. Then decorate the big cake.'],
- ['¡El agua llegó! El siguiente canal es más difícil. ¡A pensar!','¡Llegó el chocolate! La siguiente tubería es más difícil.','The chocolate made it! The next pipes are trickier.'],
- ['¡Genial! Un último canal grande.','¡Genial! Una última tubería grande.','Wonderful! One last big set of pipes.'],
- ['Gira las piedras hasta que el agua llegue a todos los andenes.','Gira los tubos hasta que el chocolate llegue a todas las tortas.','Turn the pipes until the chocolate reaches every cake.'],
- ['¡Todos tienen agua! Los incas eran grandes ingenieros. ¡Vuela conmigo!','¡Todas las tortas tienen chocolate! Ahora vamos a decorar.','Every cake has chocolate! Now let us decorate.'],
- ['¡A volar!','¡A decorar!','Decorate!'],['Dibuja el colibrí en el cielo','Dibuja una estrella en la torta','Draw a star on the cake'],
- ['Estos dibujos de Nazca solo se ven desde el cielo. ¡Une los puntos con tu dedo!','¡Une los puntos con tu dedo para decorar la torta!','Join the dots with your finger to decorate the cake!'],
- ['Toca una piedra para girarla. ¡Que baje el agua!','Toca un tubo para girarlo. ¡Que baje el chocolate!','Tap a pipe to turn it. Let the chocolate flow!'],
- ['¡Polvo mágico! Giré una piedra.','¡Polvo mágico! Giré un tubo.','Fairy dust! I turned one pipe.']]);
-if(CFG.narrador!=='acompanante')[
- [ROBOT,0,T('Amaba la música y los números, y escribí las primeras instrucciones para una computadora. Un robot también sigue instrucciones, paso a paso.','I loved music and numbers, and I wrote the first computer instructions. A robot follows instructions too, step by step.'),HE[0].felicitacion],
- [SEA,1,HE[1].historia,HE[1].felicitacion],
- [CHOCO,2,T('Estudié con paciencia líneas y caminos. En la pastelería, los ingenieros también piensan por dónde debe pasar cada cosa.','I patiently studied lines and paths. In a bakery, engineers also plan where everything should flow.'),T('Resolviste el camino como '+MF('toda una ingeniera.','todo un ingeniero.'),'You solved the path like a real engineer.')]
-].forEach(function(x){var mineH=Array.isArray(O.heroes)&&O.heroes[x[1]]||{};if(x[0]){if(!mineH.historia)HE[x[1]].historia=x[2];if(!mineH.felicitacion)HE[x[1]].felicitacion=x[3]}});
+alt(CHOCO,[['Machu Picchu','El laboratorio de ciencias','The science lab'],['Riega los andenes: nivel ','Llena los frascos: nivel ','Fill the flasks: level '],
+ ['Misión: gira las piedras para llevar agua a los andenes. Son 3 niveles. Luego vuela y dibuja en el cielo.','Misión: gira los tubos para llevar el líquido a los frascos. Son 3 niveles. Luego dibuja tu gran matraz.','Mission: turn the tubes to bring the liquid to the flasks. There are 3 levels. Then draw your big flask.'],
+ ['¡El agua llegó! El siguiente canal es más difícil. ¡A pensar!','¡Llegó el líquido! Los siguientes tubos son más difíciles.','The liquid made it! The next tubes are trickier.'],
+ ['¡Genial! Un último canal grande.','¡Genial! Un último experimento grande.','Wonderful! One last big experiment.'],
+ ['Gira las piedras hasta que el agua llegue a todos los andenes.','Gira los tubos hasta que el líquido llegue a todos los frascos.','Turn the tubes until the liquid reaches every flask.'],
+ ['¡Todos tienen agua! Los incas eran grandes ingenieros. ¡Vuela conmigo!','¡Todos los frascos están llenos! Ahora viene el gran experimento.','Every flask is full! Now comes the big experiment.'],
+ ['¡A volar!','¡A experimentar!','Experiment!'],['Dibuja el colibrí en el cielo','Dibuja el gran matraz','Draw the big flask'],
+ ['Estos dibujos de Nazca solo se ven desde el cielo. ¡Une los puntos con tu dedo!','¡Une los puntos con tu dedo para dibujar el matraz!','Join the dots with your finger to draw the flask!'],
+ ['Toca una piedra para girarla. ¡Que baje el agua!','Toca un tubo para girarlo. ¡Que baje el líquido!','Tap a tube to turn it. Let the liquid flow!'],
+ ['¡Polvo mágico! Giré una piedra.','¡Polvo mágico! Giré un tubo.','Fairy dust! I turned one tube.']]);
 
 function robotSVG(pose){
   var P=RPOSE[pose]||RPOSE.stand,c=CFG.peque.ropa,m='#b8c4d6';if(current==='w1'&&!cineOn&&w1r<1)P={al:P.al,ar:P.ar,ll:RPOSE.stand.ll,lr:RPOSE.stand.lr};
@@ -633,15 +641,14 @@ function turtleSVG(body,stroke){
   '<path d="M20 90Q24 34 66 34Q108 34 112 90Z" fill="#5a9e63" stroke="#2f6b3d" stroke-width="4"/><path d="M46 88L52 52H80L88 88M52 52L32 68M80 52L102 68" fill="none" stroke="#2f6b3d" stroke-width="3"/>'+
   '<circle cx="120" cy="58" r="4" fill="#2a1d1a"/><circle cx="121" cy="57" r="1.3" fill="#fff"/><path d="M116 74Q124 80 132 72" fill="none" stroke="'+stroke+'" stroke-width="2.5"/></svg>';
 }
-function cupcakeSVG(){return '<svg viewBox="0 0 100 130" role="img" aria-label="Cupcake"><path d="M22 70H78L70 122H30Z" fill="#ff7eb6"/><path d="M36 72L40 120M50 72V120M64 72L60 120" stroke="#c2487f" stroke-width="3"/><path d="M16 72Q14 48 36 48Q34 26 54 28Q72 30 66 48Q88 48 84 72Z" fill="#6b3a1f"/><circle cx="52" cy="24" r="9" fill="#e5533d"/></svg>'}
+function cupcakeSVG(){return '<svg viewBox="0 0 100 130" role="img" aria-label="Matraz"><path d="M38 34H62V60L86 112Q90 122 78 122H22Q10 122 14 112L38 60Z" fill="#e8f4ff" stroke="#5b6b8c" stroke-width="3"/><path d="M27 84H73L86 112Q90 122 78 122H22Q10 122 14 112Z" fill="#38c9a0"/><rect x="34" y="28" width="32" height="8" rx="3" fill="#8d99ae"/><circle cx="42" cy="100" r="4" fill="#fff"/><circle cx="58" cy="108" r="3" fill="#fff"/><circle cx="52" cy="16" r="5" fill="#38c9a0"/><circle cx="64" cy="6" r="3" fill="#38c9a0"/></svg>'}
 function cakeScene(){
-  var o=$('#cine'),c='';
-  for(var i=0;i<5;i++)c+='<rect x="'+(36+i*7)+'" y="11" width="1.6" height="7" fill="#fff3de"/><ellipse cx="'+(36.8+i*7)+'" cy="9" rx="1.1" ry="1.8" fill="#ffd166"/>';
-  o.innerHTML='<svg class="ab" style="inset:0;width:100%;height:100%" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet" overflow="visible"><rect x="-100" y="-100" width="300" height="300" fill="#ffd9c2"/><rect x="-100" y="50" width="300" height="100" fill="#a06b44"/>'+
-  '<rect x="28" y="34" width="44" height="17" rx="2" fill="#f7a8c4"/><rect x="33" y="18" width="34" height="17" rx="2" fill="#ffc2d8"/><path d="M33 20Q37 28 41 21Q45 30 50 21Q55 28 59 21Q63 30 67 20V18H33Z" fill="#6b3a1f"/><path d="M28 36Q34 44 40 37Q46 45 52 37Q60 46 66 37L72 40V34H28Z" fill="#6b3a1f"/>'+c+
-  '<path d="M50 37L52 41.5L57 42L53.2 45.2L54.4 50L50 47.4L45.6 50L46.8 45.2L43 42L48 41.5Z" fill="#ffd166" stroke="#e0a63a" stroke-width=".4"/></svg>'+
+  var o=$('#cine'),b='';
+  for(var i=0;i<9;i++)b+='<circle cx="'+(45+(i*7)%11)+'" cy="'+(20-i*2.2)+'" r="'+(1+i%3*.6)+'" fill="#7ff0cc"/>';
+  o.innerHTML='<svg class="ab" style="inset:0;width:100%;height:100%" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid meet" overflow="visible"><rect x="-100" y="-100" width="300" height="300" fill="#24345c"/><rect x="-100" y="50" width="300" height="100" fill="#4a5572"/>'+
+  '<circle cx="50" cy="36" r="24" fill="#38c9a0" opacity=".22"/><path d="M44 18H56V30L70 48Q72 51 68 51H32Q28 51 30 48L44 30Z" fill="#e8f4ff" stroke="#8d99ae" stroke-width="1"/><path d="M37.5 39H62.5L70 48Q72 51 68 51H32Q28 51 30 48Z" fill="#38c9a0"/>'+b+'</svg>'+
   '<div class="ab chop" style="left:6%;bottom:12%;width:16vmin">'+peque()+'</div><div class="ab chop" style="right:6%;bottom:12%;width:13vmin">'+cupcakeSVG()+'</div>';
-  cineCap(T('¡La gran torta está lista!','The big cake is ready!'));chime([523,659,784,1047]);
+  cineCap(T('¡Tu experimento funcionó!','Your experiment worked!'));chime([523,659,784,1047]);
   cT(function(){applause(3500);cineCap(T('¡A celebrar, ','Let us celebrate, ')+N_+'!')},3200);
   cT(cineEnd,8000);
 }
@@ -666,6 +673,7 @@ var MPOSE={
 };
 function limb(p,w,col){return '<path d="M'+p[0][0]+' '+p[0][1]+' L'+p[1][0]+' '+p[1][1]+' L'+p[2][0]+' '+p[2][1]+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'}
 function pequeMouse(pose){if(ROBOT)return robotSVG(pose);return tint(danceSVG(pose),KID)}
+function w1pose(k){if(!ROBOT)return pequeMouse(k);if(k!=='stand')k='r_'+k;return '<div>'+tint(danceSVG(k),KID)+'</div><div>'+robotSVG(k)+'</div>'}
 function peque(acc){if(acc==='mouse')return pequeMouse('stand');var v=tint(_peque(acc),KID);if(acc==='chullo')return v;var p=acc?merge(CFG.peque,{accesorio:'ninguno'}):CFG.peque;return wear(v,p,54,23,78,[18,69,97,13,21])}
 function _peque(acc){
   var hp=hairParts(CFG.peque.peinado,'#3a2316'),hairBack=hp[0],bangs=hp[1];
@@ -683,11 +691,11 @@ function _peque(acc){
 }
 /* disfraz de ballet: tutú (niña) o traje de bailarín (niño) */
 function danceSVG(pose){
-  var P=MPOSE[pose]||MPOSE.stand,sk='#f3c9a8',hr='#3a2316',top='#6a9a84',legc=BOY?'#2a2a3a':'#ffd1e6',sh=BOY?'#2a2a3a':'#ff9ec6';
+  var P=MPOSE[pose]||MPOSE.stand,sk='#f3c9a8',hr='#3a2316',top='#6a9a84',legc=BOY?'#2a2a3a':'#ffd6e8',sh=BOY?'#2a2a3a':'#f27bb0';
   var shoe=function(p){return '<ellipse cx="'+p[2][0]+'" cy="'+p[2][1]+'" rx="9" ry="5" fill="'+sh+'"/>'};
   var hand=function(p){return '<circle cx="'+p[2][0]+'" cy="'+p[2][1]+'" r="5.5" fill="'+sk+'"/>'};
   var hp=hairParts(CFG.peque.peinado,hr),back=hp[0];
-  var tutu=BOY?'<rect x="31" y="106" width="38" height="8" rx="3" fill="#ffd166"/>':'<path d="M34 102L12 120Q22 128 31 122Q40 130 50 123Q60 130 69 122Q78 128 88 120L66 102Z" fill="#ffb3cf" stroke="#ff8fb7" stroke-width="1.5"/><path d="M36 102L22 114Q36 120 50 116Q64 120 78 114L64 102Z" fill="#ffd1e6"/><rect x="33" y="100" width="34" height="6" rx="3" fill="#ff8fb7"/>';
+  var tutu=BOY?'<rect x="31" y="106" width="38" height="8" rx="3" fill="#ffd166"/>':'<path d="M34 102L12 120Q22 128 31 122Q40 130 50 123Q60 130 69 122Q78 128 88 120L66 102Z" fill="#ff9fca" stroke="#f06fa8" stroke-width="1.5"/><path d="M36 102L22 114Q36 120 50 116Q64 120 78 114L64 102Z" fill="#ffc9e0"/><rect x="33" y="100" width="34" height="6" rx="3" fill="#f06fa8"/>';
   return '<svg viewBox="0 0 100 170" overflow="visible" role="img" aria-label="Disfraz de ballet">'+back+limb(P.ll,10,legc)+limb(P.lr,10,legc)+shoe(P.ll)+shoe(P.lr)+
   limb(P.al,9,BOY?top:sk)+limb(P.ar,9,BOY?top:sk)+hand(P.al)+hand(P.ar)+'<rect x="32" y="76" width="36" height="40" rx="13" fill="'+top+'"/>'+tutu+face()+
   hp[1]+features()+
@@ -747,12 +755,14 @@ function _fairy(){
   '<polygon points="50,6 52,12 58,12 53,16 55,22 50,18 45,22 47,16 42,12 48,12" fill="#ffd166"/></svg>';
 }
 function guide(g){
-  if(CFG.narrador==='acompanante')return acompReal();
+  if(CFG.narrador==='acompanante')return CFG.guia==='persona'?acompReal():fairy();
   var h=HE[{ada:0,mary:1,maria:2}[g]];
   var ACC={rizos:'<circle cx="28" cy="52" r="7" fill="'+h.pelo+'"/><circle cx="72" cy="52" r="7" fill="'+h.pelo+'"/><circle cx="32" cy="66" r="5" fill="'+h.pelo+'"/><circle cx="68" cy="66" r="5" fill="'+h.pelo+'"/>',
     sombrero:'<path d="M26 44 Q50 8 74 44 Q50 30 26 44Z" fill="#e8d6b0" stroke="#c4a975" stroke-width="1.4"/>',
     lentes:'<rect x="34" y="52" width="14" height="10" rx="4" fill="none" stroke="#5a4a38" stroke-width="1.6"/><rect x="52" y="52" width="14" height="10" rx="4" fill="none" stroke="#5a4a38" stroke-width="1.6"/>',
     antifaz:'<path d="M28 52 Q50 46 72 52 Q70 66 58 64 L50 60 L42 64 Q30 66 28 52Z M42 55 a3 3 0 1 0 .1 0Z M58 55 a3 3 0 1 0 .1 0Z" fill="#c2487f" fill-rule="evenodd"/>',
+    moño:'<circle cx="50" cy="24" r="11" fill="'+h.pelo+'"/>',
+    corbatin:'<path d="M50 92L36 85V99ZM50 92L64 85V99Z" fill="#8a3a3a"/>',
     corona:'<path d="M32 30 L34 12 L43 22 L50 8 L57 22 L66 12 L68 30Z" fill="#ffd166"/>'};
   var boy=h.sexo==='nino';if(boy)ACC.rizos=[36,45,55,64].map(function(x){return '<circle cx="'+x+'" cy="34" r="7" fill="'+h.pelo+'"/>'}).join('');
   var P={hair:h.pelo,skin:h.piel,dress:h.ropa,extra:ACC[h.accesorio]||''};
@@ -766,7 +776,7 @@ function stepSVG(k){
   if(ROBOT)return partSVG(k);
   var st='stroke="#c2487f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
   var head=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+CFG.peque.piel+'" stroke="#c2487f" stroke-width="2.4"/>'};
-  var tutu=function(x,y){return '<polygon points="'+(x-9)+','+y+' '+(x+9)+','+y+' '+(x+13)+','+(y+9)+' '+(x-13)+','+(y+9)+'" fill="#ffb3d6" stroke="#c2487f" stroke-width="2"/>'};
+  var tutu=function(x,y){return '<polygon points="'+(x-9)+','+y+' '+(x+9)+','+y+' '+(x+13)+','+(y+9)+' '+(x-13)+','+(y+9)+'" fill="#ff9fca" stroke="#f06fa8" stroke-width="2"/>'};
   var b='<svg viewBox="0 0 60 70">';
   if(k==='piro')return b+head(30,14)+'<path d="M30 21 L30 40" '+st+'/>'+tutu(30,38)+'<path d="M27 47 L27 64 M33 47 L33 64" '+st+'/><path d="M30 24 Q8 22 22 6 M30 24 Q52 22 38 6" '+st+'/><path d="M8 38 Q30 52 52 38" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="52,34 54,44 45,41" fill="#ffd166"/></svg>';
   if(k==='plie')return b+head(30,16)+'<path d="M30 23 L30 40" '+st+'/>'+tutu(30,39)+'<path d="M26 48 L16 57 L26 67 M34 48 L44 57 L34 67" '+st+'/><path d="M30 27 Q14 36 24 46 M30 27 Q46 36 36 46" '+st+'/></svg>';
@@ -842,7 +852,7 @@ function speak(text){
 }
 $('#b-say').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#07382c"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#07382c" stroke-width="2" stroke-linecap="round"/></svg>';
 var lastLine={text:'',lang:'en-US'};
-var NAMES={acomp:[AC,'#c2487f'],ada:[HE[0].nombre,'#5a4bb0'],mary:[HE[1].nombre,'#2a7f8c'],maria:[HE[2].nombre,'#a8782a'],llama:[CHOCO?'Cupcake':'Llama','#8a6a3a'],baby:[T('Bebé T-rex','Baby T-rex'),'#3d8f4d']};
+var NAMES={acomp:[AC,'#c2487f'],ada:[HE[0].nombre,'#5a4bb0'],mary:[HE[1].nombre,'#2a7f8c'],maria:[HE[2].nombre,'#a8782a'],llama:[CHOCO?T('Matraz','Flask'):'Llama','#8a6a3a'],baby:[T('Bebé T-rex','Baby T-rex'),'#3d8f4d']};
 function say(who,text,lang){
   var n=NAMES[who];n=[n[0],pal(n[1])];
   $('#b-name').textContent=n[0];$('#b-name').style.background=n[1];
@@ -922,16 +932,28 @@ var RPOSE=(function(){
    walkA:{al:[[28,86],[16,98],[30,104]],ar:[[72,88],[84,90],[84,112]],ll:[[42,128],[30,134],[30,150]],lr:m(leg)},
    walkB:{al:arm,ar:[[72,86],[84,98],[70,104]],ll:leg,lr:[[58,128],[70,134],[70,150]]}};
 })();
+/* baile robot: brazos en angulo recto, sin giros ni saltos. [hombro,codo,mano] del lado izquierdo/derecho */
+(function(){
+  var up=[[12,86],[12,62]],dn=[[12,86],[12,112]],fw=[[14,86],[34,86]],
+      moves={piro:[up,up],plie:[up,dn],jete:[dn,up],arab:[fw,up]};
+  Object.keys(moves).forEach(function(k){
+    var l=moves[k][0],r=moves[k][1],m=function(p){return [100-p[0],p[1]]};
+    var arm=function(y){return {al:[[28,y]].concat(l),ar:[[72,y]].concat(r.map(m))}};
+    var a=arm(86),b=arm(88);
+    MPOSE['r_'+k]={al:a.al,ar:a.ar,ll:MPOSE.stand.ll,lr:MPOSE.stand.lr};
+    RPOSE['r_'+k]={al:b.al,ar:b.ar,ll:RPOSE.stand.ll,lr:RPOSE.stand.lr};
+  });
+})();
 function labScene(){
   var o=$('#cine'),shelf='';
   [[6,12],[70,16],[38,8]].forEach(function(p){shelf+='<div class="ab" style="left:'+p[0]+'%;top:'+p[1]+'%;width:24%;height:11%;border-bottom:1.4vmin solid #8d99ae"><svg viewBox="0 0 90 40" style="width:100%;height:100%"><circle cx="16" cy="24" r="12" fill="none" stroke="#ffd166" stroke-width="6" stroke-dasharray="5 3"/><rect x="36" y="10" width="22" height="30" rx="3" fill="#3aa58a"/><circle cx="74" cy="28" r="12" fill="#7b6ad8"/></svg></div>'});
   o.innerHTML='<div class="ab" style="inset:0;background:#24345c;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);background-size:8vmin 8vmin"></div>'+shelf+
   '<div class="ab" style="left:0;right:0;bottom:0;height:24%;background:#4a5572;border-top:1.2vmin solid #8d99ae"></div>'+
-  '<div class="ab" id="lab-bot" style="left:6%;bottom:14%;width:26vmin;transition:left 6s steps(12)"></div><div class="ab" style="right:2%;bottom:8%;width:15vmin">'+peque()+'</div>';
-  var bot=$('#lab-bot');bot.innerHTML=robotSVG('stand');
-  cT(function(){cineCap(T('¡Está dando sus primeros pasos!','It is taking its first steps!'));bot.style.left='48%'},900);
-  for(var i=0;i<12;i++)(function(i){cT(function(){bot.innerHTML=robotSVG(i%2?'walkB':'walkA');chime([i%2?160:200],.05)},1200+i*500)})(i);
-  cT(function(){bot.innerHTML=robotSVG('piro');cineCap(T('¡Lo lograste, ','You did it, ')+N_+'!');chime([523,659,784,1047])},7600);
+  '<div class="ab" id="lab-bot" style="left:4%;bottom:12%;width:46vmin;display:flex;align-items:flex-end;gap:2vmin;transition:left 6s steps(12)"></div>';
+  var bot=$('#lab-bot'),duo=function(k){bot.innerHTML='<div style="flex:1">'+tint(danceSVG(k),KID)+'</div><div style="flex:1">'+robotSVG(k)+'</div>'};duo('stand');
+  cT(function(){cineCap(T('¡Está dando sus primeros pasos!','It is taking its first steps!'));bot.style.left='40%'},900);
+  for(var i=0;i<12;i++)(function(i){cT(function(){duo(i%2?'walkB':'walkA');chime([i%2?160:200],.05)},1200+i*500)})(i);
+  cT(function(){duo('r_piro');cineCap(T('¡Lo lograste, ','You did it, ')+N_+'!');chime([523,659,784,1047])},7600);
   cT(cineEnd,10500);
 }
 /* ---------- rock instrumental original (solo en el primer mundo) ---------- */
@@ -942,12 +964,22 @@ function rockOsc(type,f,t,d,v,dest){var c=ac(),o=c.createOscillator(),g=c.create
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.02);return o}
 function rockNoise(t,d,v,hp){var c=ac(),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=rock.noise;f.type='highpass';f.frequency.value=hp;
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(rock.g);s.start(t);s.stop(t+d)}
+/* ballet: Danza del Hada de Azúcar (El Cascanueces, Chaikovski, 1892), en timbre de caja de musica. Una posicion = una corchea */
+var BOX=[784,659,784,0,740,0,622,0,659,0,587,587,587,0,554,554,554,0,523,523,523,0,494,659,523,659,494,0,0,0,0,0];
+function boxStep(n,t){
+  var f=BOX[n%BOX.length];
+  if(f){rockOsc('sine',f,t,.9,.7,rock.g);rockOsc('sine',f*2,t,.45,.18,rock.g);rockOsc('sine',f*4.2,t,.12,.08,rock.g)}
+  if(n%2===0)rockOsc('triangle',n%4===0?164.8:246.9,t,.22,.22,rock.g);
+}
+/* robots: rock original, acordes cortos con silencios y bateria recta */
 function rockStep(n,t){
-  var riff=[82.4,0,82.4,98,0,110,0,0, 82.4,0,82.4,73.4,0,110,98,0],f=riff[n%16],b=n%8;
-  if(f){[f,f*1.5,f*2].forEach(function(x){rockOsc('sawtooth',x,t,.32,.16,rock.dist)});rockOsc('triangle',f/2,t,.3,.5,rock.g)}
-  if(b===0||b===4||n%16===11){var k=rockOsc('sine',140,t,.18,.9,rock.g);k.frequency.exponentialRampToValueAtTime(45,t+.14)}
-  if(b===2||b===6)rockNoise(t,.14,.45,1200);
-  rockNoise(t,.04,.12,7000);
+  if(!ROBOT)return boxStep(n,t);
+  var riff=[110,0,110,0,0,146.8,0,0, 98,0,110,0,0,0,82.4,98],f=riff[n%16];
+  if(f){[f,f*1.5,f*2].forEach(function(x){rockOsc('sawtooth',x,t,.26,.2,rock.dist)})}
+  rockOsc('triangle',n%16<8?55:49,t,.2,.35,rock.g);
+  if(n%4===0){var k=rockOsc('sine',140,t,.18,.9,rock.g);k.frequency.exponentialRampToValueAtTime(45,t+.14)}
+  if(n%4===2)rockNoise(t,.16,.55,1200);
+  rockNoise(t,.04,.14,7000);
 }
 function rockStart(){
   if(rock.t)return;
@@ -961,7 +993,7 @@ function rockStart(){
       rock.noise=c.createBuffer(1,c.sampleRate*.3,c.sampleRate);var d=rock.noise.getChannelData(0);for(i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     }
     rockLevel();rock.i=0;rock.next=c.currentTime+.05;
-    var tick=function(){var now=ac().currentTime;if(rock.next<now-.2)rock.next=now;while(rock.next<now+.3){rockStep(rock.i++,rock.next);rock.next+=60/112/2}rock.t=setTimeout(tick,100)};tick();
+    var tick=function(){var now=ac().currentTime;if(rock.next<now-.2)rock.next=now;while(rock.next<now+.3){rockStep(rock.i++,rock.next);rock.next+=ROBOT?60/120/2:.3}rock.t=setTimeout(tick,100)};tick();
   }catch(e){}
 }
 function rockStop(){clearTimeout(rock.t);rock.t=null;if(rock.g)rock.g.gain.setTargetAtTime(0,ac().currentTime,.05)}
@@ -1065,9 +1097,9 @@ var PLANETS=[
 ];
 if(ROBOT)PLANETS[0].svg='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#5b7bd5" stroke="#34509c" stroke-width="3"/><path d="M60 38V24" stroke="#fff" stroke-width="4"/><circle cx="60" cy="22" r="6" fill="#ff7eb6"/><rect x="34" y="38" width="52" height="44" rx="12" fill="#dbe3f0"/><circle cx="49" cy="58" r="7" fill="#1a1440"/><circle cx="71" cy="58" r="7" fill="#1a1440"/></svg>';
 if(SEA)PLANETS[1].svg='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#3fb6e0" stroke="#1f7fa8" stroke-width="3"/><path d="M14 78Q32 66 48 78T82 78T108 74" stroke="#fff" stroke-width="5" fill="none"/><ellipse cx="56" cy="52" rx="24" ry="18" fill="#5a9e63"/><circle cx="86" cy="48" r="9" fill="#9bd08f"/></svg>';
-if(CHOCO)PLANETS[2].svg='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#ffc2d8" stroke="#c2487f" stroke-width="3"/><rect x="32" y="56" width="56" height="30" rx="4" fill="#fff3de"/><path d="M32 56H88V66Q81 76 74 66Q67 78 60 66Q53 76 46 66Q39 76 32 66Z" fill="#6b3a1f"/><circle cx="60" cy="46" r="9" fill="#e5533d"/></svg>';
-if(ROBOT){document.getElementById('s-w1').style.background='linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px) 0 0/8vmin 8vmin,linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px) 0 0/8vmin 8vmin,linear-gradient(#24345c 55%,#4a5572 55%)';$$('#s-w1 .curtain').forEach(function(e){e.style.display='none'})}
-if(CHOCO){var st=document.createElement('style');st.textContent=pal('#s-w3{background:linear-gradient(#ffe3d1,#ffc2d8 60%,#a06b44 60%,#7a4b2a)}#w3-hills{display:none}#w3-grid{background:#8a5a68}.terr,.terr.wet{height:calc(var(--t)*.6);background:linear-gradient(#f7e6c4 0 35%,#f7a8c4 35%)}.terr.wet{background:linear-gradient(#6b3a1f 0 35%,#f7a8c4 35%);box-shadow:0 0 2vmin #ffd166}.terr.none{background:transparent}');document.body.appendChild(st)}
+if(CHOCO)PLANETS[2].svg='<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#24345c" stroke="#38c9a0" stroke-width="3"/><path d="M50 28H70V52L90 86Q93 93 86 93H34Q27 93 30 86L50 52Z" fill="#e8f4ff"/><path d="M39 72H81L90 86Q93 93 86 93H34Q27 93 30 86Z" fill="#38c9a0"/></svg>';
+if(ROBOT){var pc=document.createElement('style');pc.textContent='#s-w1 #w1-dancer{width:46vmin;max-width:330px}#w1-mouse{display:flex;align-items:flex-end;gap:2vmin}#w1-mouse>div{flex:1;min-width:0;transform-origin:50% 90%}#w1-mouse.pair.d-piro,#w1-mouse.pair.d-plie,#w1-mouse.pair.d-jete,#w1-mouse.pair.d-arab{animation:none}.pair.d-piro>div,.pair.d-plie>div,.pair.d-jete>div,.pair.d-arab>div{animation:robostep .8s steps(1)}@keyframes robostep{0%{transform:translateX(-1.4vmin)}25%{transform:translateY(1.2vmin)}50%{transform:translateX(1.4vmin)}75%,100%{transform:none}}#w1-mouse.pair.d-bot{animation:robowalk .8s steps(1)}@keyframes robowalk{0%{transform:translateX(-3vmin)}25%{transform:none}50%{transform:translateX(3vmin)}75%,100%{transform:none}}@media (max-height:450px){#s-w1 #w1-dancer{width:36vmin}}';document.head.appendChild(pc);document.getElementById('s-w1').style.background='linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px) 0 0/8vmin 8vmin,linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px) 0 0/8vmin 8vmin,linear-gradient(#24345c 55%,#4a5572 55%)';$$('#s-w1 .curtain').forEach(function(e){e.style.display='none'})}
+if(CHOCO){var st=document.createElement('style'),JE='url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M15 2H25V15L36 34Q38 38 33 38H7Q2 38 4 34L15 15Z%27 fill=%27%23e8f4ff%27 stroke=%27%235b6b8c%27 stroke-width=%272%27/%3E%3C/svg%3E")',JF='url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M15 2H25V15L36 34Q38 38 33 38H7Q2 38 4 34L15 15Z%27 fill=%27%23e8f4ff%27 stroke=%27%235b6b8c%27 stroke-width=%272%27/%3E%3Cpath d=%27M10 25H30L36 34Q38 38 33 38H7Q2 38 4 34Z%27 fill=%27%2338c9a0%27/%3E%3C/svg%3E")';st.textContent='#s-w3{background:linear-gradient(#24345c,#3a4a7a 60%,#4a5572 60%,#39425c)}#w3-hills{display:none}#w3-grid{background:#8d99ae}.terr,.terr.wet{height:calc(var(--t)*.8);border-radius:0;background:'+JE+' center/contain no-repeat}.terr.wet{background-image:'+JF+';filter:drop-shadow(0 0 1.5vmin #7ff0cc)}.terr.none{background:transparent}';document.body.appendChild(st)}
 var COS=[
   {id:'mouse',svgf:function(){return '<svg viewBox="0 0 50 50"><ellipse cx="14" cy="14" rx="8" ry="10" fill="#ffb3cf"/><ellipse cx="36" cy="14" rx="8" ry="10" fill="#ffb3cf"/><circle cx="25" cy="30" r="16" fill="#8e8ea0"/><circle cx="25" cy="32" r="10" fill="#f3c9a8"/></svg>'}},
   {id:'explorer',svgf:function(){return '<svg viewBox="0 0 50 50"><ellipse cx="25" cy="30" rx="22" ry="6" fill="#d9b36c"/><path d="M12 30 Q13 10 25 10 Q37 10 38 30Z" fill="#e7c887"/><rect x="12" y="24" width="26" height="4" fill="#ff7eb6"/></svg>'}},
@@ -1086,7 +1118,7 @@ CALL.hub=function(){
   /* closet */
   var cl='<div id="closet-peque">'+peque(state.costume==='none'?undefined:state.costume)+'</div>';
   COS.forEach(function(o,i){
-    if(o.id==='mouse')o.svgf=function(){return BOY?'<svg viewBox="0 0 50 50"><path d="M15 8H35L40 22L33 24V44H17V24L10 22Z" fill="#5a4bb0"/><rect x="17" y="30" width="16" height="5" fill="#ffd166"/></svg>':'<svg viewBox="0 0 50 50"><rect x="18" y="6" width="14" height="18" rx="5" fill="#c2487f"/><path d="M18 22L4 38Q14 44 20 39Q25 45 31 39Q38 44 46 38L32 22Z" fill="#ffb3cf" stroke="#c2487f" stroke-width="1.5"/></svg>'};
+    if(o.id==='mouse')o.svgf=function(){return BOY?'<svg viewBox="0 0 50 50"><path d="M15 8H35L40 22L33 24V44H17V24L10 22Z" fill="#5a4bb0"/><rect x="17" y="30" width="16" height="5" fill="#ffd166"/></svg>':'<svg viewBox="0 0 50 50"><rect x="18" y="6" width="14" height="18" rx="5" fill="#f06fa8"/><path d="M18 22L4 38Q14 44 20 39Q25 45 31 39Q38 44 46 38L32 22Z" fill="#ff9fca" stroke="#f06fa8" stroke-width="1.5"/></svg>'};
     if(ROBOT&&o.id==='mouse')o.svgf=function(){return '<svg viewBox="0 0 50 50"><path d="M25 14V6" stroke="#5b6b8c" stroke-width="3"/><circle cx="25" cy="6" r="4" fill="#ff7eb6"/><rect x="9" y="14" width="32" height="28" rx="8" fill="#b8c4d6"/><circle cx="18" cy="27" r="4"/><circle cx="32" cy="27" r="4"/></svg>'};
     var open=state.stars[i];
     cl+='<button class="cos'+(open?'':' locked')+(state.costume===o.id?' sel':'')+'" data-c="'+o.id+'" '+(open?'':'disabled')+' aria-label="'+o.id+' costume">'+o.svgf()+'</button>';
@@ -1110,9 +1142,9 @@ var w1r=0,w1lock=false;
 function w1dance(steps,gap,done,hl){
   var m=$('#w1-mouse'),pop=$('#w1-pop'),i=0;
   (function next(){
-    if(i>=steps.length){pop.classList.remove('on');m.className='';m.innerHTML=pequeMouse('stand');if(done)done();return}
+    if(i>=steps.length){pop.classList.remove('on');m.className='';m.innerHTML=w1pose('stand');if(done)done();return}
     var k=steps[i];
-    m.innerHTML=pequeMouse(k);m.className='';void m.offsetWidth;m.className=ROBOT?(w1r>=2?'d-bot':''):STEPS[k].cls;
+    m.innerHTML=w1pose(k);m.className='';void m.offsetWidth;m.className=ROBOT?'pair '+(w1r>=2?'d-bot':STEPS[k].cls):STEPS[k].cls;
     pop.innerHTML=stepSVG(k);pop.classList.add('on');
     chime([STEPS[k].note,STEPS[k].note*1.5],.12);
     if(hl){$$('#w1-pattern .slot').forEach(function(s,j){s.classList.toggle('hl',j===i)})}
@@ -1153,7 +1185,7 @@ function w1render(){
 }
 CALL.w1=function(){
   w1r=0;
-  $('#w1-mouse').innerHTML=pequeMouse('stand');$('#w1-mouse').className='';
+  $('#w1-mouse').innerHTML=w1pose('stand');$('#w1-mouse').className='';
   $('#w1-pattern').innerHTML='';$('#w1-choices').innerHTML='';
   setMission(T('Baila hasta el palacio','Dance into the palace'),3,0);
   showCard('ada',HE[0].nombreCompleto,T('¡Hola, ','Hello, ')+N_+'! '+HE[0].historia,T('Misión: completa 3 bailes para abrir 3 puertas.','Mission: finish 3 dances to open 3 doors.'),function(){
@@ -1355,7 +1387,7 @@ function w3flow(){
   return {wet:wet,terr:terr};
 }
 function tileSVG(m,wet){
-  var col=CHOCO?(wet?'#6b3a1f':'#c3b8c9'):(wet?'#3aa7e0':'#a58b5a'),s='<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="'+(CHOCO?'#f3c6d6':'#d9c9a5')+'"/><rect x="3" y="3" width="94" height="94" rx="8" fill="'+(CHOCO?'#fff0f5':'#e6d8b6')+'"/>';
+  var col=CHOCO?(wet?'#38c9a0':'#aab4c8'):(wet?'#3aa7e0':'#a58b5a'),s='<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="'+(CHOCO?'#dbe3f0':'#d9c9a5')+'"/><rect x="3" y="3" width="94" height="94" rx="8" fill="'+(CHOCO?'#f4f7fc':'#e6d8b6')+'"/>';
   var L=function(x,y){return '<path d="M50 50 L'+x+' '+y+'" stroke="'+col+'" stroke-width="24" stroke-linecap="butt"/>'};
   if(m&N)s+=L(50,0);if(m&E)s+=L(100,50);if(m&S)s+=L(50,100);if(m&W_)s+=L(0,50);
   s+='<circle cx="50" cy="50" r="12" fill="'+col+'"/>';
@@ -1401,7 +1433,7 @@ function w3aDone(){
   say('maria',T('¡Todos tienen agua! Los incas eran grandes ingenieros. ¡Vuela conmigo!','They all have water! The Incas were great engineers. Fly with me!'));
   showAction(T('¡A volar!','Fly up!'),w3toB);
 }
-var WP=CHOCO?[[50,18],[58,39],[80,40],[63,54],[69,76],[50,64],[31,76],[37,54],[20,40],[42,39]]:[[10,48],[27,45],[33,37],[42,43],[54,22],[60,43],[80,36],[72,58],[86,78],[74,77],[78,94],[62,75],[46,66],[31,56]];
+var WP=CHOCO?[[40,14],[60,14],[60,40],[70,58],[82,80],[61,82],[39,82],[18,80],[30,58],[40,40]]:[[10,48],[27,45],[33,37],[42,43],[54,22],[60,43],[80,36],[72,58],[86,78],[74,77],[78,94],[62,75],[46,66],[31,56]];
 var w3i=0,w3down=false;
 function w3toB(){
   w3stage='B';w3i=0;
@@ -1456,7 +1488,7 @@ function w3bDone(){
 CALL.w3=function(){
   $('#w3-a').style.display='';$('#w3-b').classList.remove('on');$('#w3-b').innerHTML='';
   $('#w3-llama').innerHTML=llama();
-  if(CHOCO){var sp=$('#w3-spring .sp');sp.innerHTML='<svg viewBox="0 0 60 60"><path d="M10 20H50L45 52H15Z" fill="#8f9bb0"/><ellipse cx="30" cy="20" rx="21" ry="8" fill="#6b3a1f" stroke="#8f9bb0" stroke-width="3"/></svg>'}
+  if(CHOCO){var sp=$('#w3-spring .sp');sp.innerHTML='<svg viewBox="0 0 60 60"><path d="M10 20H50L45 52H15Z" fill="#8f9bb0"/><ellipse cx="30" cy="20" rx="21" ry="8" fill="#38c9a0" stroke="#8f9bb0" stroke-width="3"/></svg>'}
   w3load(0);
   showCard('maria',HE[2].nombreCompleto,T('¡Hola, ','Hello, ')+N_+'! '+HE[2].historia,T('Misión: gira las piedras para llevar agua a los andenes. Son 3 niveles. Luego vuela y dibuja en el cielo.','Mission: turn the stones to bring water to the terraces. There are 3 levels. Then fly up and draw in the sky.'),function(){
     say('acomp',T('Toca una piedra para girarla. ¡Que baje el agua!','Tap a stone to turn it. Let the water flow down!'));
@@ -1476,7 +1508,7 @@ CALL.w3=function(){
 };
 $('#w3-llama').addEventListener('click',function(){
   chime([784,988]);var c=centerOf(this);sparkle(c[0],c[1]-20,8);
-  say('llama',CHOCO?T('¡Qué rico huele!','It smells so good!'):T('¡Hola, ','Hello, ')+N_+'!');
+  say('llama',CHOCO?T('¡Mira esas burbujas!','Look at those bubbles!'):T('¡Hola, ','Hello, ')+N_+'!');
 });
 
 /* ================= cinematics: the end of each world ================= */
@@ -1727,7 +1759,7 @@ $('#btn-again').addEventListener('click',function(){state={stars:[false,false,fa
 
 
 /* ---------- personalizar ---------- */
-var PROMPTS={"es": "# Instrucciones para la IA: crear mi cuento\n\nAyudas a una mamá o un papá a personalizar un cuento interactivo. Habla en español y con palabras sencillas. La persona no sabe programar.\n\n## Tu primer mensaje\nMuestra este texto. Si la persona ya contó algo, quita esas preguntas y dile qué anotaste.\n\n> **Así es el juego:** tu peque entra a un libro mágico con alguien especial y recorre 3 mundos:\n> 1. **Patrones** (matemática): **A)** pasos de ballet, o **B)** piezas en un laboratorio de robots.\n> 2. **Guiar con el dedo** (planificar rutas): **A)** bebés dinosaurio en la selva, o **B)** tortuguitas hacia el mar.\n> 3. **Conectar caminos** (ingeniería): **A)** agua en Machu Picchu y un colibrí, o **B)** tubos de chocolate y una estrella en la torta.\n>\n> Respóndeme todo en un solo mensaje:\n> 1. **Tus 3 mundos:** una letra por mundo, por ejemplo \"B, A, B\".\n> 2. **Tu peque:** ¿niño o niña? Nombre, apodo y cómo es.\n> 3. **Quién lo acompaña y le da las pistas:** nombre y cómo es. Dentro del cuento, ¿aparece como **hada**, como **hechicero** o **tal como es**?\n> 4. **Quién da las instrucciones en cada mundo:** hay tres mujeres que cambiaron el mundo: Ada, Mary y María. Escribe **\"mantener\"**, o **\"la misma\"** si las leerá la persona de la pregunta 3, o dime otros 3 personajes (hombres o mujeres).\n> 5. **Colores del cuento:** rosa y lila, neutros, o azul y verde.\n> 6. **¿Quieres adicionar algún otro personaje?** (opcional) Aparece al final del segundo mundo: nombre y cómo es.\n>\n> **Para dibujarlos, sé específico.** La animación es 2D: indica si es hombre o mujer, piel, color de pelo y peinado, color de ropa, manga larga o corta, estampado (liso, rayas, lunares, estrella, corazón, dinosaurio, cohete o rayo) y un accesorio (lentes, sombrero, corona, capa o antifaz) con su color. Las niñas pueden usar vestido. Del peque, también el color de zapatos y si le falta un diente. El aspecto del peque se puede ajustar después en el juego con \"Cambiar mi personaje\".\n\n## Después\n- Si falta algo, pregunta **todo lo que falta en un solo mensaje**. No preguntes una cosa a la vez.\n- Si falta un detalle menor (un color, un apodo), elígelo tú y avísalo. No vuelvas a preguntar.\n- Si piden algo que no se puede dibujar, usa la opción más parecida y dilo en una frase.\n- No pidas fotos, apellidos ni datos sensibles. No uses personajes de marcas registradas. De personas reales usa solo datos verdaderos.\n- No modifiques el juego ni escribas código.\n\n- El personaje adicional es opcional: si no lo quieren, deja \"familiar\" con \"nombre\":\"\" y no insistas.\n\n- \"mundos\" son 3 letras en orden, A o B, por ejemplo \"BAB\".\n\n- Si solo te dan el nombre de un personaje, deduce si es hombre o mujer y **pide confirmarlo** en el mismo mensaje en que preguntas lo que falta. No lo des por hecho.\n- Adapta \"historia\" y \"felicitacion\" al género del peque y de quien habla.\n\n## Respuesta final\nEntrega el bloque y di: \"Copia este bloque, abre el juego, toca Personalizar, pégalo y toca Crear mi cuento\".\n\nValores permitidos: \"peinado\" (niña: corto, largo, rizado-corto, rizado-largo, trenzas, cola, colitas o tazon-largo; niño: copete, cresta, rapado, vincha, mono, rizos, lengua, tazon o corto). Para \"piel\" usa uno de estos: #fbe0cc muy clara, #f3c9a8 clara, #e0a878 trigueña clara, #c68a5c trigueña, #a86b42 canela, #80512f morena, #5c3822 oscura. \"prenda\": polo o vestido. \"accesorio\" del peque y acompañante: ninguno, lentes, sombrero, corona, capa o antifaz. \"accesorio\" de héroes: rizos, sombrero, lentes, antifaz o corona. Colores en formato #rrggbb. \"historia\": primera persona, máximo 2 frases cortas. \"felicitacion\": 1 frase.\n\nSegún la pregunta 4:\n- **mantener:** escribe \"narrador\":\"heroes\" y \"heroes\":\"mantener\".\n- **la misma:** escribe \"narrador\":\"acompanante\" y en \"heroes\" solo \"historia\" y \"felicitacion\" de los 3 mundos, en la voz de esa persona.\n- **otros 3:** escribe \"narrador\":\"heroes\" y los 3 completos, en el orden de los mundos.\n\nValores permitidos: \"sexo\": nina o nino. \"dientes\" (solo del peque): completos o falta (se ve un huequito adelante; si no dicen nada, completos). \"guia\": hada, hechicero o persona. \"paleta\": rosa, neutra o azul. \"manga\": larga o corta. \"estampado\": liso, rayas, lunares, estrella, corazon, dinosaurio, cohete o rayo.\n\n```json\n{\"idioma\":\"es\",\"mundos\":\"AAA\",\"paleta\":\"rosa\",\"guia\":\"hada\",\"nombre\":\"\",\"apodo\":\"\",\n\"peque\":{\"sexo\":\"\",\"piel\":\"\",\"pelo\":\"\",\"peinado\":\"\",\"ropa\":\"\",\"prenda\":\"\",\"manga\":\"\",\"estampado\":\"\",\"zapatos\":\"\",\"dientes\":\"\",\"accesorio\":\"\",\"colorAccesorio\":\"\"},\n\"acompanante\":{\"sexo\":\"\",\"nombre\":\"\",\"piel\":\"\",\"pelo\":\"\",\"peinado\":\"\",\"ropa\":\"\",\"prenda\":\"\",\"manga\":\"\",\"estampado\":\"\",\"accesorio\":\"\",\"colorAccesorio\":\"\"},\n\"familiar\":{\"sexo\":\"\",\"nombre\":\"\",\"piel\":\"\",\"pelo\":\"\"},\n\"narrador\":\"heroes\",\n\"heroes\":[\n{\"sexo\":\"\",\"nombre\":\"\",\"nombreCompleto\":\"\",\"piel\":\"\",\"pelo\":\"\",\"ropa\":\"\",\"accesorio\":\"\",\"historia\":\"\",\"felicitacion\":\"\"},\n{\"sexo\":\"\",\"nombre\":\"\",\"nombreCompleto\":\"\",\"piel\":\"\",\"pelo\":\"\",\"ropa\":\"\",\"accesorio\":\"\",\"historia\":\"\",\"felicitacion\":\"\"},\n{\"sexo\":\"\",\"nombre\":\"\",\"nombreCompleto\":\"\",\"piel\":\"\",\"pelo\":\"\",\"ropa\":\"\",\"accesorio\":\"\",\"historia\":\"\",\"felicitacion\":\"\"}]}\n```\n", "en": "# Instructions for the AI: create my story\n\nYou help a parent personalize an interactive story. Speak English in plain words. The person does not know how to code.\n\n## Your first message\nShow this text. If the person already told you something, remove those questions and say what you noted.\n\n> **This is the game:** your child enters a magic book with someone special and visits 3 worlds:\n> 1. **Patterns** (math): **A)** ballet steps, or **B)** robot lab parts.\n> 2. **Guide with a finger** (planning routes): **A)** baby dinosaurs in the rainforest, or **B)** baby turtles to the sea.\n> 3. **Connect paths** (engineering): **A)** water at Machu Picchu and a hummingbird, or **B)** chocolate pipes and a star on a cake.\n>\n> Answer everything in one message:\n> 1. **Your 3 worlds:** one letter per world, for example \"B, A, B\".\n> 2. **Your child:** boy or girl? Name, nickname and what they look like.\n> 3. **Who goes with them and gives the clues:** name and looks. Inside the story, do they appear as a **fairy**, a **wizard** or **as they are**?\n> 4. **Who gives the instructions in each world:** there are three women who changed the world: Ada, Mary and María. Write **\"keep\"**, or **\"same\"** if the person from question 3 will read them, or name 3 other characters (men or women).\n> 5. **Story colors:** pink and lilac, neutral, or blue and green.\n> 6. **Do you want to add another character?** (optional) Shows up at the end of the second world: name and looks.\n>\n> **To draw them, be specific.** The animation is 2D: say man or woman, skin tone, hair color and hairstyle, clothes color, long or short sleeves, print (plain, stripes, dots, star, heart, dinosaur, rocket or lightning) and one accessory (glasses, hat, crown, cape or mask) with its color. Girls can wear a dress. For your child, shoe color too, and whether a tooth is missing. The child's look can be adjusted later in the game with \"Change my character\".\n\n## Afterwards\n- If something is missing, ask for **all of it in one message**. Do not ask one thing at a time.\n- If only a small detail is missing (a color, a nickname), choose it yourself and say so.\n- If they ask for something that cannot be drawn, use the closest option and say so in one sentence.\n- No photos, last names or sensitive data. No trademarked characters. Only true facts about real people.\n- Do not change the game or write code.\n\n- The extra character is optional: if they do not want one, leave \"familiar\" with \"nombre\":\"\" and do not insist.\n\n- \"mundos\" is 3 letters in order, A or B, for example \"BAB\".\n\n- If you only get a character's name, infer man or woman and **ask them to confirm** it in the same message where you ask for what is missing. Do not assume.\n- Match \"historia\" and \"felicitacion\" to the gender of the child and of the speaker.\n\n## Final answer\nGive the block and say: \"Copy this block, open the game, tap Personalize, paste it and tap Create my story\".\n\nKeys and values stay in Spanish. \"peinado\" (girl: corto, largo, rizado-corto, rizado-largo, trenzas, cola, colitas or tazon-largo; boy: copete, cresta, rapado, vincha, mono, rizos, lengua, tazon or corto). For \"piel\" use one of: #fbe0cc very light, #f3c9a8 light, #e0a878 light tan, #c68a5c tan, #a86b42 cinnamon, #80512f brown, #5c3822 dark. \"prenda\": polo (top) or vestido (dress). \"accesorio\" for child and companion: ninguno, lentes, sombrero, corona, capa or antifaz. \"accesorio\" for heroes: rizos, sombrero, lentes, antifaz or corona. Colors as #rrggbb. \"historia\": first person, at most 2 short sentences. \"felicitacion\": 1 sentence.\n\nDepending on question 4:\n- **keep:** write \"narrador\":\"heroes\" and \"heroes\":\"mantener\".\n- **same:** write \"narrador\":\"acompanante\" and in \"heroes\" only \"historia\" and \"felicitacion\" for the 3 worlds, in that person's voice.\n- **3 others:** write \"narrador\":\"heroes\" and all 3 complete, in world order.\n\nAllowed values: \"sexo\": nina (girl/woman) or nino (boy/man). \"dientes\" (child only): completos (all teeth) or falta (a front gap shows; if not mentioned, completos). \"guia\": hada (fairy), hechicero (wizard) or persona (as they are). \"paleta\": rosa (pink), neutra (neutral) or azul (blue). \"manga\": larga (long) or corta (short). \"estampado\": liso (plain), rayas (stripes), lunares (dots), estrella (star), corazon (heart), dinosaurio, cohete (rocket) or rayo (lightning).\n\n```json\n{\"idioma\":\"en\",\"mundos\":\"AAA\",\"paleta\":\"rosa\",\"guia\":\"hada\",\"nombre\":\"\",\"apodo\":\"\",\n\"peque\":{\"sexo\":\"\",\"piel\":\"\",\"pelo\":\"\",\"peinado\":\"\",\"ropa\":\"\",\"prenda\":\"\",\"manga\":\"\",\"estampado\":\"\",\"zapatos\":\"\",\"dientes\":\"\",\"accesorio\":\"\",\"colorAccesorio\":\"\"},\n\"acompanante\":{\"sexo\":\"\",\"nombre\":\"\",\"piel\":\"\",\"pelo\":\"\",\"peinado\":\"\",\"ropa\":\"\",\"prenda\":\"\",\"manga\":\"\",\"estampado\":\"\",\"accesorio\":\"\",\"colorAccesorio\":\"\"},\n\"familiar\":{\"sexo\":\"\",\"nombre\":\"\",\"piel\":\"\",\"pelo\":\"\"},\n\"narrador\":\"heroes\",\n\"heroes\":[\n{\"sexo\":\"\",\"nombre\":\"\",\"nombreCompleto\":\"\",\"piel\":\"\",\"pelo\":\"\",\"ropa\":\"\",\"accesorio\":\"\",\"historia\":\"\",\"felicitacion\":\"\"},\n{\"sexo\":\"\",\"nombre\":\"\",\"nombreCompleto\":\"\",\"piel\":\"\",\"pelo\":\"\",\"ropa\":\"\",\"accesorio\":\"\",\"historia\":\"\",\"felicitacion\":\"\"},\n{\"sexo\":\"\",\"nombre\":\"\",\"nombreCompleto\":\"\",\"piel\":\"\",\"pelo\":\"\",\"ropa\":\"\",\"accesorio\":\"\",\"historia\":\"\",\"felicitacion\":\"\"}]}\n```\n"};
+var PROMPTS={"es": "# Instrucciones para la IA: crear mi cuento\n\nAyudas a una mamá o un papá a personalizar un cuento interactivo. Habla en español y con palabras sencillas. La persona no sabe programar.\n\n## Tu primer mensaje\nMuestra este texto. Si la persona ya contó algo, quita esas preguntas y dile qué anotaste.\n\n> **¡Vamos a crear el cuento!** Respóndeme como te sea más fácil: escribiendo, por audio o con una foto.\n>\n> 1. **Tu peque:** ¿cómo se llama y cómo es? Puedes subir una foto.\n> 2. **Su compañero de aventura:** ¿quién es? Por ejemplo, \"su abuelo Pepe, de lentes\". Si no quieres poner a un familiar, elige un **hada** o un **mago**.\n> 3. **Los juegos:** ¿qué le gusta más?\n>    - ballet o robots\n>    - dinosaurios o tortugas\n>    - Machu Picchu o laboratorio de ciencias\n>\n> Si algo no lo sabes, dime **\"elige tú\"**.\n>\n> *La foto es opcional. Sirve solo para describirlo; no se guarda dentro del juego.*\n\n## Después\nCon su respuesta, completa tú lo que falte y muéstrale **un solo resumen** como este, con sus datos:\n\n> **Así quedaría:**\n> - **Peque:** nombre, tono de tez, pelo y ropa.\n> - **Lo acompaña:** nombre.\n> - **Juegos y quién da las instrucciones:**\n>   - Robots: Ada Lovelace (puede ser Alan Turing)\n>   - Tortugas: Mary Anning (puede ser Richard Owen)\n>   - Laboratorio: Marie Curie (puede ser Alexander Fleming)\n>\n> Ya vienen elegidos. Puedes cambiarlos entre estos personajes, o que las instrucciones las lea quien lo acompaña. Si no dices nada, queda así. ¿Va así o cambio algo?\n\n- Muestra solo los 3 juegos que eligió. En el mundo 1 (ballet o robots): Ada o Alan. En el mundo 2 (dinosaurios o tortugas): Mary o Richard. En el mundo 3: María Reiche o Julio C. Tello en Machu Picchu; Marie Curie o Alexander Fleming en el laboratorio.\n- Ya vienen elegidos según el peque. Niña: las tres mujeres (\"referentes\":\"MMM\"). Niño: Alan, Mary y el tercero hombre, Alexander Fleming o Julio C. Tello (\"referentes\":\"HMH\"). El resumen debe mostrar primero al elegido y entre paréntesis al otro.\n- Solo se puede cambiar por el otro personaje de la lista o por quien lo acompaña (\"narrador\":\"acompanante\").\n- Si no quieren un familiar: con hada usa \"guia\":\"hada\", \"acompanante\" con \"sexo\":\"nina\" y \"nombre\":\"Hada Luz\"; con mago usa \"guia\":\"hechicero\", \"sexo\":\"nino\" y \"nombre\":\"Mago Nilo\". No preguntes cómo se ve.\n- Ropa genérica si no dicen otra cosa: polo liso verde (#6a9a84), manga corta y zapatos oscuros (#2a2a3a). Si quieren otra, que la especifiquen.\n- No preguntes por manga, estampado, zapatos, accesorios, personaje adicional ni si el familiar va como hada o mago: usa \"guia\":\"persona\" y \"accesorio\":\"ninguno\", salvo que lo mencionen.\n- Si falta el nombre del peque o del compañero, pídelo en el mismo resumen. Lo demás elígelo tú.\n- El aspecto del peque se puede ajustar después en el juego con \"Cambiar mi personaje\". El de los personajes secundarios se define aquí.\n- Si mandan una foto, úsala solo para elegir tono de tez, pelo y peinado. No identifiques a nadie ni pidas fotos si no quieren.\n- Si piden algo que no se puede dibujar, usa la opción más parecida y dilo en una frase.\n- No pidas apellidos ni datos sensibles. No uses personajes de marcas registradas. De personas reales usa solo datos verdaderos.\n- Si lee quien lo acompaña, \"heroes\" lleva solo \"historia\" y \"felicitacion\" de los 3 mundos, adaptadas a su voz y al género del peque.\n- \"mundos\" son 3 letras en orden, A o B (A: ballet, dinosaurios, Machu Picchu; B: robots, tortugas, laboratorio).\n- No modifiques el juego ni escribas código.\n\n## Respuesta final\nEntrega el bloque y di: \"Copia este bloque, abre el juego, toca Personalizar, pégalo y toca Crear mi cuento\".\n\nValores permitidos: \"peinado\" (niña: corto, largo, rizado-corto, rizado-largo, trenzas, cola, colitas o tazon-largo; niño: copete, cresta, rapado, vincha, mono, rizos, lengua, tazon o corto). Para \"piel\" convierte el tono: 1 = #f3c9a8, 2 = #e0a878, 3 = #c68a5c, 4 = #a86b42, 5 = #80512f, 6 = #5c3822. Si no dan un número sino una descripción, elige el tono más parecido y dilo en una frase. \"prenda\": polo o vestido. \"accesorio\" del peque y acompañante: ninguno, lentes, sombrero, corona, capa o antifaz. Colores en formato #rrggbb. \"historia\": primera persona, máximo 2 frases cortas. \"felicitacion\": 1 frase.\n\nSegún quién da las instrucciones:\n- **los de la lista:** escribe \"narrador\":\"heroes\", \"heroes\":\"mantener\" y en \"referentes\" 3 letras en orden de mundos, M (mujer) u H (hombre), por ejemplo \"MHM\".\n- **la misma:** escribe \"narrador\":\"acompanante\" y en \"heroes\" solo \"historia\" y \"felicitacion\" de los 3 mundos, en la voz de esa persona.\n\nValores permitidos: \"sexo\": nina o nino. \"dientes\" (solo del peque): completos o falta (se ve un huequito adelante; si no dicen nada, completos). \"guia\": hada, hechicero o persona. \"manga\": larga o corta. \"estampado\": liso, rayas, lunares, estrella, corazon, dinosaurio, cohete o rayo.\n\n```json\n{\"idioma\":\"es\",\"mundos\":\"AAA\",\"referentes\":\"\",\"guia\":\"persona\",\"nombre\":\"\",\"apodo\":\"\",\n\"peque\":{\"sexo\":\"\",\"piel\":\"\",\"pelo\":\"\",\"peinado\":\"\",\"ropa\":\"\",\"prenda\":\"\",\"manga\":\"\",\"estampado\":\"\",\"zapatos\":\"\",\"dientes\":\"\",\"accesorio\":\"\",\"colorAccesorio\":\"\"},\n\"acompanante\":{\"sexo\":\"\",\"nombre\":\"\",\"piel\":\"\",\"pelo\":\"\",\"peinado\":\"\",\"ropa\":\"\",\"prenda\":\"\",\"manga\":\"\",\"estampado\":\"\",\"accesorio\":\"\",\"colorAccesorio\":\"\"},\n\"familiar\":{\"sexo\":\"\",\"nombre\":\"\",\"piel\":\"\",\"pelo\":\"\"},\n\"narrador\":\"heroes\",\n\"heroes\":\"mantener\"}\n```\n", "en": "# Instructions for the AI: create my story\n\nYou help a parent personalize an interactive story. Speak English in plain words. The person does not know how to code.\n\n## Your first message\nShow this text. If the person already told you something, remove those questions and say what you noted.\n\n> **Let's create the story!** Answer however is easiest: typing, by voice or with a photo.\n>\n> 1. **Your child:** what is their name and what do they look like? You can upload a photo.\n> 2. **Their adventure companion:** who is it? For example, \"Grandpa Joe, with glasses\". If you do not want a family member, pick a **fairy** or a **wizard**.\n> 3. **The games:** which do they like more?\n>    - ballet or robots\n>    - dinosaurs or turtles\n>    - Machu Picchu or science lab\n>\n> If you are not sure about something, say **\"you choose\"**.\n>\n> *The photo is optional. It is only used to describe your child; it is not stored in the game.*\n\n## Afterwards\nWith their answer, fill in what is missing and show **one single summary** like this, with their details:\n\n> **Here is your story:**\n> - **Child:** name, skin shade, hair and clothes.\n> - **Companion:** name.\n> - **Games and who gives the instructions:**\n>   - Robots: Ada Lovelace (can be Alan Turing)\n>   - Turtles: Mary Anning (can be Richard Owen)\n>   - Lab: Marie Curie (can be Alexander Fleming)\n>\n> They are already chosen. You can switch between these characters, or have the companion read the instructions. If you say nothing, it stays like this. Is this good or should I change something?\n\n- Show only the 3 games they picked. World 1 (ballet or robots): Ada or Alan. World 2 (dinosaurs or turtles): Mary or Richard. World 3: María Reiche or Julio C. Tello at Machu Picchu; Marie Curie or Alexander Fleming in the lab.\n- Preselected by child. Girl: the three women (\"referentes\":\"MMM\"). Boy: Alan, Mary and a man third, Alexander Fleming or Julio C. Tello (\"referentes\":\"HMH\"). In the summary show the chosen one first and the other in parentheses.\n- They can only be swapped for the other one on the list or for the companion (\"narrador\":\"acompanante\").\n- If they do not want a family member: for a fairy use \"guia\":\"hada\", \"acompanante\" with \"sexo\":\"nina\" and \"nombre\":\"Fairy Lux\"; for a wizard use \"guia\":\"hechicero\", \"sexo\":\"nino\" and \"nombre\":\"Wizard Nilo\". Do not ask what they look like.\n- Generic clothes unless they say otherwise: plain green top (#6a9a84), short sleeves and dark shoes (#2a2a3a). If they want something else, they should say what.\n- Do not ask about sleeves, print, shoes, accessories, extra character or whether the family member appears as a fairy or wizard: use \"guia\":\"persona\" and \"accesorio\":\"ninguno\" unless they mention it.\n- If the child's or companion's name is missing, ask for it in the same summary. Choose the rest yourself.\n- The child's look can be adjusted later in the game with \"Change my character\". The other characters are set here.\n- If they send a photo, use it only to pick skin shade, hair and hairstyle. Do not identify anyone or ask for photos if they prefer not to.\n- If they ask for something that cannot be drawn, use the closest option and say so in one sentence.\n- No last names or sensitive data. No trademarked characters. Only true facts about real people.\n- If the companion reads, \"heroes\" holds only \"historia\" and \"felicitacion\" for the 3 worlds, in their voice and matching the child's gender.\n- \"mundos\" is 3 letters in order, A or B (A: ballet, dinosaurs, Machu Picchu; B: robots, turtles, lab).\n- Do not change the game or write code.\n\n## Final answer\nGive the block and say: \"Copy this block, open the game, tap Personalize, paste it and tap Create my story\".\n\nKeys and values stay in Spanish. \"peinado\" (girl: corto, largo, rizado-corto, rizado-largo, trenzas, cola, colitas or tazon-largo; boy: copete, cresta, rapado, vincha, mono, rizos, lengua, tazon or corto). For \"piel\" convert the shade: 1 = #f3c9a8, 2 = #e0a878, 3 = #c68a5c, 4 = #a86b42, 5 = #80512f, 6 = #5c3822. If they give a description instead of a number, pick the closest shade and say so in one sentence. \"prenda\": polo (top) or vestido (dress). \"accesorio\" for child and companion: ninguno, lentes, sombrero, corona, capa or antifaz. Colors as #rrggbb. \"historia\": first person, at most 2 short sentences. \"felicitacion\": 1 sentence.\n\nDepending on who gives the instructions:\n- **from the list:** write \"narrador\":\"heroes\", \"heroes\":\"mantener\" and in \"referentes\" 3 letters in world order, M (woman) or H (man), for example \"MHM\".\n- **same:** write \"narrador\":\"acompanante\" and in \"heroes\" only \"historia\" and \"felicitacion\" for the 3 worlds, in that person's voice.\n\nAllowed values: \"sexo\": nina (girl/woman) or nino (boy/man). \"dientes\" (child only): completos (all teeth) or falta (a front gap shows; if not mentioned, completos). \"guia\": hada (fairy), hechicero (wizard) or persona (as they are). \"manga\": larga (long) or corta (short). \"estampado\": liso (plain), rayas (stripes), lunares (dots), estrella (star), corazon (heart), dinosaurio, cohete (rocket) or rayo (lightning).\n\n```json\n{\"idioma\":\"en\",\"mundos\":\"AAA\",\"referentes\":\"\",\"guia\":\"persona\",\"nombre\":\"\",\"apodo\":\"\",\n\"peque\":{\"sexo\":\"\",\"piel\":\"\",\"pelo\":\"\",\"peinado\":\"\",\"ropa\":\"\",\"prenda\":\"\",\"manga\":\"\",\"estampado\":\"\",\"zapatos\":\"\",\"dientes\":\"\",\"accesorio\":\"\",\"colorAccesorio\":\"\"},\n\"acompanante\":{\"sexo\":\"\",\"nombre\":\"\",\"piel\":\"\",\"pelo\":\"\",\"peinado\":\"\",\"ropa\":\"\",\"prenda\":\"\",\"manga\":\"\",\"estampado\":\"\",\"accesorio\":\"\",\"colorAccesorio\":\"\"},\n\"familiar\":{\"sexo\":\"\",\"nombre\":\"\",\"piel\":\"\",\"pelo\":\"\"},\n\"narrador\":\"heroes\",\n\"heroes\":\"mantener\"}\n```\n"};
 $('#intro-title').textContent=T('El cuento de ','The story of ')+N_;
 $('#intro-line').textContent=N_+T(' y ',' and ')+AC+T(' encontraron un libro muy antiguo...',' found a very old book...');
 $('#fb-name').textContent=AC;document.title=T('El cuento de ','The story of ')+N_;
@@ -1750,7 +1782,7 @@ var ED=null;
 var ED_HAIR={nina:[['corto','Liso corto','Short straight'],['largo','Liso largo','Long straight'],['rizado-corto','Rizado corto','Short curly'],['rizado-largo','Rizado largo','Long curly'],['trenzas','Trenzas','Braids'],['cola','Una cola','Ponytail'],['colitas','Dos colitas','Pigtails'],['tazon-largo','Tazón largo','Long bob']],
   nino:[['copete','Copete','Quiff'],['cresta','Cresta','Mohawk'],['rapado','Rapado','Buzz cut'],['vincha','Largo con vincha','Long with headband'],['mono','Moño','Top bun'],['rizos','Rizos','Curls'],['lengua','Lengua de vaca','Cowlick'],['tazon','Tazón','Bowl cut']]};
 var ED_ROWS=[['sexo','Es','I am',[['nina','Niña','Girl'],['nino','Niño','Boy']]],
-  ['piel','Tez','Skin',[['#fbe0cc','Muy clara','Very light'],['#f3c9a8','Clara','Light'],['#e0a878','Trigueña clara','Light tan'],['#c68a5c','Trigueña','Tan'],['#a86b42','Canela','Cinnamon'],['#80512f','Morena','Brown'],['#5c3822','Oscura','Dark']]],
+  ['piel','Tono de tez (claro a oscuro)','Skin shade (light to dark)',[['#f3c9a8','Tono 1','Shade 1'],['#e0a878','Tono 2','Shade 2'],['#c68a5c','Tono 3','Shade 3'],['#a86b42','Tono 4','Shade 4'],['#80512f','Tono 5','Shade 5'],['#5c3822','Tono 6','Shade 6']]],
   ['peinado','Peinado','Hairstyle'],
   ['pelo','Color de pelo','Hair color',[['#14100e','Negro','Black'],['#3a2316','Castaño oscuro','Dark brown'],['#5a3418','Castaño','Brown'],['#8a5a2a','Miel','Honey'],['#e8c36a','Rubio','Blond'],['#a8481f','Pelirrojo','Red']]],
   ['ropa','Color de polo','Shirt color',[['#7b6ad8','Morado','Purple'],['#2f6fd0','Azul','Blue'],['#2e7d5b','Verde','Green'],['#d8433b','Rojo','Red'],['#f2b01e','Amarillo','Yellow'],['#ff7ec0','Rosado','Pink'],['#3a3f55','Gris','Grey']]],
@@ -1784,7 +1816,7 @@ function edRows(){
 $('#btn-hero').addEventListener('click',function(){
   ED=merge(CFG.peque,{});
   $('#btn-hero').blur();
-  $('#ed-title').textContent=T('Cambiar mi personaje','Change my character');$('#ed-ok').textContent=T('Listo','Done');$('#ed-x').textContent=T('Cancelar','Cancel');
+  $('#ed-note').textContent=T('Aquí cambias a tu peque. Los personajes secundarios se definen en el prompt compartido.','Here you change your child. The other characters are set in the shared prompt.');$('#ed-title').textContent=T('Cambiar mi personaje','Change my character');$('#ed-ok').textContent=T('Listo','Done');$('#ed-x').textContent=T('Cancelar','Cancel');
   edRows();edPreview();$('#ed').classList.add('on');$('#ed').scrollTop=0;
 });
 $('#ed-x').addEventListener('click',function(){$('#ed').classList.remove('on')});
