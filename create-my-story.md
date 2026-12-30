@@ -36,7 +36,7 @@ With their answer, fill in what is missing and show **one single summary** like 
 - They can only be swapped for the other one on the list or for the companion ("narrador":"acompanante").
 - If they do not want a family member: for a fairy use "guia":"hada", "acompanante" with "sexo":"nina" and "nombre":"Fairy Lux"; for a wizard use "guia":"hechicero", "sexo":"nino" and "nombre":"Wizard Nilo". Do not ask what they look like.
 - Generic clothes unless they say otherwise: plain green top (#6a9a84), short sleeves and dark shoes (#2a2a3a). If they want something else, they should say what.
-- Do not ask about sleeves, print, shoes, accessories, extra character or whether the family member appears as a fairy or wizard: use "guia":"persona" and "accesorio":"ninguno" unless they mention it.
+- Do not ask about sleeves, print, shoes, accessories or whether the family member appears as a fairy or wizard: use "guia":"persona" and "accesorio":"ninguno" unless they mention it.
 - If the child's or companion's name is missing, ask for it in the same summary. Choose the rest yourself.
 - The child's look can be adjusted later in the game with "Change my character". The other characters are set here.
 - If they send a photo, use it only to pick skin shade, hair and hairstyle. Do not identify anyone or ask for photos if they prefer not to.
@@ -61,7 +61,6 @@ Allowed values: "sexo": nina (girl/woman) or nino (boy/man). "dientes" (child on
 {"idioma":"en","mundos":"AAA","referentes":"","guia":"persona","nombre":"","apodo":"",
 "peque":{"sexo":"","piel":"","pelo":"","peinado":"","ropa":"","prenda":"","manga":"","estampado":"","zapatos":"","dientes":"","accesorio":"","colorAccesorio":""},
 "acompanante":{"sexo":"","nombre":"","piel":"","pelo":"","peinado":"","ropa":"","prenda":"","manga":"","estampado":"","accesorio":"","colorAccesorio":""},
-"familiar":{"sexo":"","nombre":"","piel":"","pelo":""},
 "narrador":"heroes",
 "heroes":"mantener"}
 ```

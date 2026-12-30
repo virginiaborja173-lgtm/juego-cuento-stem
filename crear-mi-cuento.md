@@ -36,7 +36,7 @@ Con su respuesta, completa tú lo que falte y muéstrale **un solo resumen** com
 - Solo se puede cambiar por el otro personaje de la lista o por quien lo acompaña ("narrador":"acompanante").
 - Si no quieren un familiar: con hada usa "guia":"hada", "acompanante" con "sexo":"nina" y "nombre":"Hada Luz"; con mago usa "guia":"hechicero", "sexo":"nino" y "nombre":"Mago Nilo". No preguntes cómo se ve.
 - Ropa genérica si no dicen otra cosa: polo liso verde (#6a9a84), manga corta y zapatos oscuros (#2a2a3a). Si quieren otra, que la especifiquen.
-- No preguntes por manga, estampado, zapatos, accesorios, personaje adicional ni si el familiar va como hada o mago: usa "guia":"persona" y "accesorio":"ninguno", salvo que lo mencionen.
+- No preguntes por manga, estampado, zapatos, accesorios ni si el familiar va como hada o mago: usa "guia":"persona" y "accesorio":"ninguno", salvo que lo mencionen.
 - Si falta el nombre del peque o del compañero, pídelo en el mismo resumen. Lo demás elígelo tú.
 - El aspecto del peque se puede ajustar después en el juego con "Cambiar mi personaje". El de los personajes secundarios se define aquí.
 - Si mandan una foto, úsala solo para elegir tono de tez, pelo y peinado. No identifiques a nadie ni pidas fotos si no quieren.
@@ -61,7 +61,6 @@ Valores permitidos: "sexo": nina o nino. "dientes" (solo del peque): completos o
 {"idioma":"es","mundos":"AAA","referentes":"","guia":"persona","nombre":"","apodo":"",
 "peque":{"sexo":"","piel":"","pelo":"","peinado":"","ropa":"","prenda":"","manga":"","estampado":"","zapatos":"","dientes":"","accesorio":"","colorAccesorio":""},
 "acompanante":{"sexo":"","nombre":"","piel":"","pelo":"","peinado":"","ropa":"","prenda":"","manga":"","estampado":"","accesorio":"","colorAccesorio":""},
-"familiar":{"sexo":"","nombre":"","piel":"","pelo":""},
 "narrador":"heroes",
 "heroes":"mantener"}
 ```
