@@ -7,7 +7,7 @@ Un cuento interactivo con 3 juegos STEM que puedes personalizar para tu hija o h
 3. Cuéntale sobre tu peque. Te mostrará el juego y te pedirá todo en un mensaje.
 4. Pega el bloque en el juego y toca **Crear mi cuento**.
 
-**Un ambiente seguro para jugar, sin anuncios.** Para jugar sin internet, toca **Usar sin internet** y sigue los pasos (no hace falta descargar nada). En computadora también puedes usar **Personalizar → Descargar**.
+**Un ambiente seguro para jugar, sin anuncios.** En **Personalizar**, toca **Usar sin internet** y después puedes apagar tus datos y jugar. En computadora también puedes descargarlo.
 
 **Para niñas y niños de 4 a 6 años** (edad referencial). Las instrucciones se pueden escuchar; los más pequeños pueden necesitar ayuda.
 
@@ -28,7 +28,7 @@ An interactive story with 3 STEM games that you can personalize for your child, 
 3. Tell it about your child. It will show you the game and ask for everything in one message.
 4. Paste the block into the game and tap **Create my story**.
 
-**A safe place to play, with no ads.** To play offline, tap **Use offline** and follow the steps (nothing to download). On a computer you can also use **Personalize → Download**.
+**A safe place to play, with no ads.** In **Personalize**, tap **Use offline**, then you can turn off your data and play. On a computer you can also download it.
 
 **For children ages 4 to 6** (a guide only). Instructions can be heard aloud; younger ones may need help.
 

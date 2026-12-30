@@ -160,7 +160,6 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
     <button class="ghost" id="btn-lang"></button>
     <button class="ghost" id="btn-custom">Personalizar</button>
     <button class="ghost" id="btn-hero">Cambiar mi personaje</button>
-    <button class="ghost off" id="btn-off"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 7v8M8.5 11.5 12 15l3.5-3.5"/></svg><span></span></button>
     <button class="big" id="btn-open">Abrir el libro</button>
   </div>
   <div id="flash"></div>
@@ -409,28 +408,12 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 <button id="fairybtn" aria-label="Ask the fairy for help"><span id="fb-icon"></span><span class="fbl"><b id="fb-name"></b>Polvo mágico: pista</span><span class="ch" id="fb-ch"></span></button>
 <div id="fairy"></div>
 <style>
-#intro-ui{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(92%,430px);margin:0 auto}
-#intro-ui .ghost{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;width:100%;font-size:15px;line-height:1.15;padding:.35em .7em}
-#intro-ui .ghost.off{background:rgba(127,227,196,.2);border-color:#7fe3c4}
-#intro-ui #btn-open{grid-column:1/-1;justify-self:center;min-width:70%}
-#s-intro #intro-acomp,#s-intro #intro-peque{bottom:max(22%,215px)}
-#s-intro #intro-bookwrap{bottom:max(23%,222px)}
 .ic{width:20px;height:20px;flex:none}
 #pz .save{display:flex;flex-direction:column;gap:10px;border-top:2px solid rgba(255,255,255,.2);padding-top:14px}
 #pz .save h3{margin:0;font-family:var(--display);font-size:20px}
 #pz .save button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:17px}
-#off{position:absolute;inset:0;z-index:110;display:none;overflow:auto;background:rgba(14,10,38,.85);padding:20px}
-#off.on{display:flex}
-#off .card{margin:auto;width:min(100%,400px);background:#fff3de;color:#2a1d4a;border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.4;text-align:left}
-#off h2{margin:0;font-family:var(--display);font-size:23px;text-align:center}
-#off p{margin:0}
-#off-lead{font-weight:700}
-#off ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
-#off-state{background:#e3f7ef;border-radius:12px;padding:9px 12px;font-weight:700;text-align:center}
-#off-state.wait{background:#fbe6c6}
-#off-note{font-size:14px;opacity:.8}
-#off .big{font-size:19px;align-self:center}
-@media (max-height:520px){#intro-ui{display:flex;flex-wrap:wrap;width:96%}#intro-ui .ghost{width:auto;min-height:38px}#intro-ui #btn-open{min-width:0}#s-intro #intro-acomp,#s-intro #intro-peque{bottom:30%}#s-intro #intro-bookwrap{bottom:31%}}
+#off-msg{margin:0;text-align:center;font-weight:700;color:#7fe3c4}
+#off-msg:empty{display:none}
 #pz{position:absolute;inset:0;z-index:100;display:none;overflow:auto;background:#1a1440;padding:4vmin;user-select:text;-webkit-user-select:text}
 #pz.on{display:block}
 #pz .in{max-width:620px;margin:auto;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.4}
@@ -458,14 +441,6 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 <button class="big mint" id="ed-ok"></button>
 <button class="ghost" id="ed-x"></button>
 </div></div>
-<div id="off" role="dialog" aria-modal="true" aria-labelledby="off-t"><div class="card">
-<h2 id="off-t"></h2>
-<p id="off-state" role="status"></p>
-<p id="off-lead"></p>
-<ol id="off-steps"></ol>
-<p id="off-note"></p>
-<button class="big mint" id="off-x"></button>
-</div></div>
 <div id="pz" role="dialog" aria-label="Personalizar"><div class="in">
 <h2>Haz tu propio cuento</h2>
 <p id="pz-1"></p>
@@ -477,6 +452,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 <p id="pz-msg" role="status"></p>
 <div class="save"><h3 id="pz-save"></h3>
 <button class="big mint" id="pz-off"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 7v8M8.5 11.5 12 15l3.5-3.5"/></svg><span></span></button>
+<p id="off-msg" role="status"></p>
 <button class="ghost" id="pz-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg><span></span></button>
 <button class="ghost" id="pz-down"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span></span></button>
 </div>
@@ -1820,7 +1796,7 @@ $('#btn-lang').addEventListener('click',function(){apply({idioma:LANG==='en'?'es
  ['#pz-copy','Copiar instrucciones','Copy instructions'],['#pz-2','2. Responde sus preguntas en un solo mensaje.','2. Answer its questions in one message.'],
  ['#pz-3','3. Pega aquí el bloque que te dé:','3. Paste the block it gives you here:'],['#pz-go','Crear mi cuento','Create my story'],['#pz-link span','Copiar el link de mi cuento','Copy my story link'],
  ['#pz-down span','Descargar (solo computadora)','Download (computer only)'],['#pz-save','Guarda tu cuento','Save your story'],
- ['#pz-off span','Usar sin internet','Use offline'],['#btn-off span','Usar sin internet','Use offline'],['#off-t','Usar sin internet','Use offline'],['#off-x','Entendido','Got it'],['#pz-x','Cerrar','Close']].forEach(function(x){$(x[0]).textContent=T(x[1],x[2])});
+ ['#pz-off span','Usar sin internet','Use offline'],['#pz-x','Cerrar','Close']].forEach(function(x){$(x[0]).textContent=T(x[1],x[2])});
 $('#fb-name').nextSibling.textContent=T('Pista','Hint');
 function msg(t){$('#pz-msg').textContent=t}
 function copy(t,ok){
@@ -1883,28 +1859,16 @@ $('#pz-go').addEventListener('click',function(){
 $('#pz-link').addEventListener('click',function(){copy(location.href,T('¡Link copiado! Guárdalo en favoritos.','Link copied! Bookmark it.'))});
 /* ---------- jugar sin internet: sw.js guarda una copia en el telefono (solo desde un link https) ---------- */
 (function(){
-  var web=/^https?:$/.test(location.protocol);
-  if(!web){$('#btn-off').style.display='none';$('#pz-off').style.display='none';return}
-  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua),
-      inapp=/LinkedInApp|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(ua),ready=false,can='serviceWorker' in navigator;
-  function state(){
-    var e=$('#off-state');e.className=ready?'':'wait';
-    e.textContent=ready?T('✓ Ya quedó guardado en este equipo','✓ Saved on this device'):can&&!inapp?T('Guardando... deja esta página abierta unos segundos','Saving... keep this page open for a few seconds'):T('Este navegador no puede guardarlo','This browser cannot save it');
-  }
-  if(can){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){ready=true;state()}).catch(function(){can=false;state()})}
-  function open(){
-    var st;
-    if(inapp)st=[T('Toca el menú <b>⋯</b> y elige <b>Abrir en el navegador</b> (Safari o Chrome).','Tap the <b>⋯</b> menu and choose <b>Open in browser</b> (Safari or Chrome).'),T('Vuelve a tocar <b>Usar sin internet</b>.','Tap <b>Use offline</b> again.')];
-    else if(ios)st=[T('En Safari, toca <b>Compartir</b> (el cuadrado con la flecha).','In Safari, tap <b>Share</b> (the square with the arrow).'),T('Elige <b>Agregar a inicio</b>.','Choose <b>Add to Home Screen</b>.'),T('Abre el nuevo ícono una vez, todavía con internet.','Open the new icon once while still online.')];
-    else if(android)st=[T('En Chrome, toca el menú <b>⋮</b>.','In Chrome, tap the <b>⋮</b> menu.'),T('Elige <b>Agregar a pantalla principal</b>.','Choose <b>Add to Home screen</b>.'),T('Abre el nuevo ícono una vez, todavía con internet.','Open the new icon once while still online.')];
-    else st=[T('Guarda esta página en tus <b>favoritos</b>.','<b>Bookmark</b> this page.'),T('Ábrela desde ahí, con o sin internet.','Open it from there, online or offline.')];
-    $('#off-lead').textContent=T('No necesitas descargar nada. ','You do not need to download anything. ')+(inapp?T('Primero abre el link en tu navegador:','First open the link in your browser:'):ios||android?T('Solo agrega el ícono a tu pantalla:','Just add the icon to your screen:'):T('Solo guarda esta página:','Just save this page:'));
-    $('#off-steps').innerHTML=st.map(function(x){return '<li>'+x+'</li>'}).join('');
-    $('#off-note').textContent=T('Primero crea tu cuento: el ícono guarda tu versión. Si pasa mucho tiempo sin abrirlo, ábrelo una vez con internet.','Create your story first: the icon keeps your version. If you have not opened it in a long time, open it once while online.');
-    state();$('#off').classList.add('on');$('#off-x').focus();
-  }
-  $('#btn-off').addEventListener('click',open);$('#pz-off').addEventListener('click',open);
-  $('#off-x').addEventListener('click',function(){$('#off').classList.remove('on')});
+  var btn=$('#pz-off'),msg=$('#off-msg');
+  if(!/^https?:$/.test(location.protocol)){btn.style.display='none';return}
+  var inapp=/LinkedInApp|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(navigator.userAgent),saved=null;
+  if('serviceWorker' in navigator)saved=navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready});
+  var no=function(){msg.textContent=T('Abre el link en Safari o Chrome y vuelve a tocar el botón.','Open the link in Safari or Chrome and tap the button again.')};
+  btn.addEventListener('click',function(){
+    if(!saved)return no();
+    msg.textContent=T('Guardando...','Saving...');
+    saved.then(function(){msg.textContent=T('✓ Listo. Ya puedes apagar tus datos y jugar.','✓ Done. You can turn off your data and play.')},no);
+  });
 })();
 $('#pz-down').addEventListener('click',function(){
   var j=JSON.stringify(O).replace(/</g,'\\u003c');
